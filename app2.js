@@ -211,16 +211,17 @@ app.post('/cadastrar', async (req, res) => {
     }
 });
 
-
-
-// Validação do login
+// Validação do login pelo banco Neon
 app.post('/login', async (req, res) => {
     try {
         const { tipo, email, senha } = req.body;
 
+        // Verifica os campos obrigatórios
         if (
             !['cliente', 'prestador'].includes(tipo) ||
-            !email?.trim() ||
+            typeof email !== 'string' ||
+            !email.trim() ||
+            typeof senha !== 'string' ||
             !senha
         ) {
             return res.status(400).json({
@@ -228,22 +229,40 @@ app.post('/login', async (req, res) => {
             });
         }
 
-        const usuarios = lerUsuarios();
+        // Normaliza o e-mail
         const emailNormalizado = email.trim().toLowerCase();
 
-        const usuario = usuarios.find(
-            item =>
-                item.email === emailNormalizado &&
-                item.tipo === tipo
+        // Procura o usuário no Neon
+        const resultado = await pool.query(
+            `SELECT id, tipo, nome, email, senha
+             FROM usuarios
+             WHERE email = $1 AND tipo = $2`,
+            [emailNormalizado, tipo]
         );
 
-        if (!usuario || !(await bcrypt.compare(senha, usuario.senhaHash))) {
+        const usuario = resultado.rows[0];
+
+        // Verifica se a conta existe
+        if (!usuario) {
             return res.status(401).json({
                 mensagem: 'E-mail ou senha inválidos.'
             });
         }
 
-        return res.json({
+        // Compara a senha digitada com o hash salvo no banco
+        const senhaValida = await bcrypt.compare(
+            senha,
+            usuario.senha
+        );
+
+        if (!senhaValida) {
+            return res.status(401).json({
+                mensagem: 'E-mail ou senha inválidos.'
+            });
+        }
+
+        // Login validado
+        return res.status(200).json({
             mensagem: 'Login validado com sucesso!',
             usuario: {
                 id: usuario.id,
@@ -252,6 +271,7 @@ app.post('/login', async (req, res) => {
                 email: usuario.email
             }
         });
+
     } catch (erro) {
         console.error('Erro no login:', erro);
 
@@ -260,6 +280,7 @@ app.post('/login', async (req, res) => {
         });
     }
 });
+
 // Recebe uma nova solicitação de serviço
 app.post('/solicitacoes', (req, res, next) => {
     upload.array('anexos', 5)(req, res, (erro) => {
