@@ -140,7 +140,7 @@ async function cadastrarCliente() {
 
     // Etapa 4: voltar para o login
     voltarLogin();
-
+}
 function solicitarservico(){
     document.getElementById("Pagina_do_Cliente").style.display = "none";
     document.getElementById("Localizacao").style.display = "block";
