@@ -61,11 +61,16 @@ function mostrarSenha(){
     }
 }
 function voltarLogin() {
+
     document.getElementById("Cadastro_Cliente").style.display = "none";
     document.getElementById("Cadastro_Profissional").style.display = "none";
+    document.getElementById("Pagina_do_Cliente").style.display = "none";
+    document.getElementById("Pagina_do_Profissional").style.display = "none";
+    document.getElementById("Localizacao").style.display = "none";
+    document.getElementById("criarservico").style.display = "none";
+
     document.getElementById("loginOverlay").style.display = "block";
 }
-
 async function cadastrarCliente() {
 
     // Captura os dados do formulário
