@@ -132,7 +132,7 @@ async function cadastrarCliente() {
     alert("Cadastro realizado com sucesso!");
 
     // Etapa 3: limpar os campos
-    document.getElementById("nome_cliente").value = "";
+    document.getElementById("Nome_Cliente").value = "";
     document.getElementById("Email_Cliente").value = "";
     document.getElementById("Contato_Cliente").value = "";
     document.getElementById("Senha_Cliente").value = "";
