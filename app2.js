@@ -108,6 +108,7 @@ function salvarSolicitacoes(solicitacoes) {
     );
 }
 
+
 // Cadastro de cliente ou profissional
 app.post('/cadastrar', async (req, res) => {
     try {
@@ -124,19 +125,23 @@ app.post('/cadastrar', async (req, res) => {
         // Validação dos campos obrigatórios
         if (
             !['cliente', 'prestador'].includes(tipo) ||
-            !nome?.trim() ||
-            !email?.trim() ||
-            !senha ||
-            !documento?.trim() ||
-            !contato?.trim()
+            typeof nome !== 'string' ||
+            !nome.trim() ||
+            typeof email !== 'string' ||
+            !email.trim() ||
+            typeof senha !== 'string' ||
+            !senha
         ) {
             return res.status(400).json({
-                mensagem: 'Preencha todos os campos obrigatórios.'
+                mensagem: 'Preencha os campos obrigatórios.'
             });
         }
 
         // Validação do serviço do profissional
-        if (tipo === 'prestador' && !servico?.trim()) {
+        if (
+            tipo === 'prestador' &&
+            (typeof servico !== 'string' || !servico.trim())
+        ) {
             return res.status(400).json({
                 mensagem: 'Informe o serviço oferecido.'
             });
@@ -155,6 +160,17 @@ app.post('/cadastrar', async (req, res) => {
         // Criptografa a senha com bcrypt
         const senhaHash = await bcrypt.hash(senha, 12);
 
+        // Trata os campos opcionais
+        const documentoNormalizado =
+            typeof documento === 'string' && documento.trim()
+                ? documento.trim()
+                : null;
+
+        const contatoNormalizado =
+            typeof contato === 'string' && contato.trim()
+                ? contato.trim()
+                : null;
+
         // Salva o usuário diretamente no Neon
         const resultado = await pool.query(
             `INSERT INTO usuarios
@@ -166,8 +182,8 @@ app.post('/cadastrar', async (req, res) => {
                 nome.trim(),
                 emailNormalizado,
                 senhaHash,
-                documento.trim(),
-                contato.trim(),
+                documentoNormalizado,
+                contatoNormalizado,
                 tipo === 'prestador' ? servico.trim() : null
             ]
         );
@@ -192,6 +208,7 @@ app.post('/cadastrar', async (req, res) => {
         });
     }
 });
+
 
 
 // Validação do login
