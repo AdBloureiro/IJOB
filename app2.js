@@ -4,7 +4,10 @@ const fs = require('fs');
 const bcrypt = require('bcrypt');
 const multer = require('multer');
 const crypto = require('crypto');
-const {Pool} = require('pg'); 
+const { Pool } = require('pg');
+const session = require('express-session');
+const PgSession = require('connect-pg-simple')(session);
+
 const app = express();
 // Conexão com o banco de dados Neon
 const pool = new Pool({
