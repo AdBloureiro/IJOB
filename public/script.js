@@ -17,22 +17,66 @@ function selecionarTipoLogin(tipo) {
         : "Encontre ou ofereça serviços profissionais";
 }
 //LOGIN NO IJOB
-function login(){
-    const tipoLogin = document.getElementById("btnCliente").classList.contains("ativo") ? "cliente" : "prestador";
+
+async function login() {
+
+    const tipo = document.getElementById("btnCliente").classList.contains("ativo")
+        ? "cliente"
+        : "prestador";
+
     const email = document.getElementById("email").value.trim();
     const senha = document.getElementById("senha").value;
-if(email === "" || senha === ""){
-    alert("Por favor, preencha todos os campos.");
-    return;
+
+    if (!email || !senha) {
+        alert("Por favor, preencha todos os campos.");
+        return;
+    }
+
+    try {
+        const resposta = await fetch('/login', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                tipo: tipo,
+                email: email,
+                senha: senha
+            })
+        });
+
+        const resultado = await resposta.json();
+
+        if (!resposta.ok) {
+            alert(resultado.mensagem || "Não foi possível realizar o login.");
+            return;
+        }
+
+        // Guarda os dados básicos do usuário autenticado
+        sessionStorage.setItem(
+            "usuarioIJOB",
+            JSON.stringify(resultado.usuario)
+        );
+
+        // Limpa os campos de login
+        document.getElementById("email").value = "";
+        document.getElementById("senha").value = "";
+
+        // Abre a página conforme o tipo de conta
+        document.getElementById("loginOverlay").style.display = "none";
+
+        if (resultado.usuario.tipo === "cliente") {
+            document.getElementById("Pagina_do_Cliente").style.display = "block";
+        } else {
+            document.getElementById("Pagina_do_Profissional").style.display = "block";
+        }
+
+    } catch (erro) {
+        console.error("Erro no login:", erro);
+        alert("Não foi possível conectar ao servidor. Tente novamente.");
+    }
 }
-const clienteSelecionado = document.getElementById("btnCliente").classList.contains("ativo");
-document.getElementById("loginOverlay").style.display = "none";
-if(clienteSelecionado){
-document.getElementById("Pagina_do_Cliente").style.display = "block";
-}else{
-    document.getElementById("Pagina_do_Profissional").style.display = "block";
-}
-}
+
 function firstlogin() {
     const tipoLogin = document.getElementById("btnCliente").classList.contains("ativo") ? "cliente" : "prestador";
     
