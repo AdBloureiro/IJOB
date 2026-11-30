@@ -127,11 +127,13 @@ app.post('/cadastrar', async (req, res) => {
             !['cliente', 'prestador'].includes(tipo) ||
             typeof nome !== 'string' ||
             !nome.trim() ||
-            typeof email !== 'string' ||
+           typeof email !== 'string' ||
             !email.trim() ||
+            typeof contato !== 'string' ||
+            !contato.trim() ||
             typeof senha !== 'string' ||
             !senha
-        ) {
+            ) {
             return res.status(400).json({
                 mensagem: 'Preencha os campos obrigatórios.'
             });
