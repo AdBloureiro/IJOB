@@ -132,7 +132,9 @@ async function cadastrarCliente() {
         document.getElementById("Confirmar_Senha_Cliente").value = "";
 
         // Retorna para a tela de login
-        voltarLogin();
+        // Retorna para a tela de login
+document.getElementById("Cadastro_Cliente").style.display = "none";
+document.getElementById("loginOverlay").style.display = "block";
 
     } catch (erro) {
         console.error("Erro no cadastro:", erro);
