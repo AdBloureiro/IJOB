@@ -139,7 +139,7 @@ async function cadastrarCliente() {
     document.getElementById("Confirmar_Senha_Cliente").value = "";
 
     // Etapa 4: voltar para o login
-    VoltarLogin();
+    voltarLogin();
 
 function solicitarservico(){
     document.getElementById("Pagina_do_Cliente").style.display = "none";
