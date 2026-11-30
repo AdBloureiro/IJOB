@@ -65,6 +65,76 @@ function voltarLogin() {
     document.getElementById("Cadastro_Profissional").style.display = "none";
     document.getElementById("loginOverlay").style.display = "block";
 }
+
+async function cadastrarCliente() {
+
+    // Captura os dados do formulário
+    const nome = document.getElementById("nome_cliente").value.trim();
+    const email = document.getElementById("Email_Cliente").value.trim();
+    const contato = document.getElementById("Contato_Cliente").value.trim();
+    const senha = document.getElementById("Senha_Cliente").value;
+    const confirmarSenha = document.getElementById("Confirmar_Senha_Cliente").value;
+
+    // Verifica os campos obrigatórios
+    if (!nome || !email || !contato || !senha || !confirmarSenha) {
+        alert("Por favor, preencha todos os campos obrigatórios.");
+        return;
+    }
+
+    // Verifica se as senhas são iguais
+    if (senha !== confirmarSenha) {
+        alert("As senhas não são iguais.");
+        return;
+    }
+
+    // Verifica o tamanho da senha
+    if (senha.length < 8) {
+        alert("A senha deve ter pelo menos 8 caracteres.");
+        return;
+    }
+
+    try {
+
+        // Envia os dados para o servidor
+        const resposta = await fetch('/cadastrar', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                tipo: 'cliente',
+                nome: nome,
+                email: email,
+                senha: senha,
+                contato: contato
+            })
+        });
+
+        const resultado = await resposta.json();
+
+        if (!resposta.ok) {
+            alert(resultado.mensagem || "Não foi possível realizar o cadastro.");
+            return;
+        }
+
+        alert("Cadastro realizado com sucesso!");
+
+        // Limpa os campos
+        document.getElementById("nome_cliente").value = "";
+        document.getElementById("Email_Cliente").value = "";
+        document.getElementById("Contato_Cliente").value = "";
+        document.getElementById("Senha_Cliente").value = "";
+        document.getElementById("Confirmar_Senha_Cliente").value = "";
+
+        // Retorna para a tela de login
+        voltarLogin();
+
+    } catch (erro) {
+        console.error("Erro no cadastro:", erro);
+        alert("Não foi possível conectar ao servidor. Tente novamente.");
+    }
+}
+
 function solicitarservico(){
     document.getElementById("Pagina_do_Cliente").style.display = "none";
     document.getElementById("Localizacao").style.display = "block";
