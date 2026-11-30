@@ -75,7 +75,7 @@ function voltarLogin() {
 
 async function cadastrarCliente() {
 
-    const nome = document.getElementById("nome_cliente").value.trim();
+    const nome = document.getElementById("Nome_Cliente").value.trim();
     const email = document.getElementById("Email_Cliente").value.trim();
     const contato = document.getElementById("Contato_Cliente").value.trim();
     const senha = document.getElementById("Senha_Cliente").value;
