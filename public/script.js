@@ -1,4 +1,98 @@
 
+// ========================================
+// CONTROLE DE NAVEGAÇÃO DO IJOB
+// ========================================
+
+const telasIJOB = [
+    "loginOverlay",
+    "Cadastro_Cliente",
+    "Cadastro_Profissional",
+    "Pagina_do_Cliente",
+    "Pagina_do_Profissional",
+    "Localizacao",
+    "criarservico"
+];
+
+let historicoTelasIJOB = ["loginOverlay"];
+let indiceTelaIJOB = 0;
+
+// Mostra somente a tela escolhida
+function mostrarTelaIJOB(idTela) {
+
+    telasIJOB.forEach(id => {
+        const tela = document.getElementById(id);
+
+        if (tela) {
+            tela.style.display = "none";
+        }
+    });
+
+    const telaEscolhida = document.getElementById(idTela);
+
+    if (telaEscolhida) {
+        telaEscolhida.style.display = "block";
+    }
+}
+
+// Abre uma tela e registra a navegação
+function navegarPara(idTela) {
+
+    if (!document.getElementById(idTela)) {
+        console.error("Tela não encontrada:", idTela);
+        return;
+    }
+
+    if (historicoTelasIJOB[indiceTelaIJOB] === idTela) {
+        return;
+    }
+
+    // Descarta telas que estavam à frente no histórico
+    historicoTelasIJOB = historicoTelasIJOB.slice(
+        0,
+        indiceTelaIJOB + 1
+    );
+
+    historicoTelasIJOB.push(idTela);
+    indiceTelaIJOB++;
+
+    window.history.pushState(
+        {
+            ijob: true,
+            indice: indiceTelaIJOB
+        },
+        "",
+        window.location.href
+    );
+
+    mostrarTelaIJOB(idTela);
+}
+
+// Detecta o botão Voltar do celular ou navegador
+window.addEventListener("popstate", function(event) {
+
+    if (!event.state || event.state.ijob !== true) {
+        return;
+    }
+
+    indiceTelaIJOB = event.state.indice;
+
+    const telaAnterior = historicoTelasIJOB[indiceTelaIJOB];
+
+    if (telaAnterior) {
+        mostrarTelaIJOB(telaAnterior);
+    }
+});
+
+// Registra a primeira tela do IJOB
+window.history.replaceState(
+    {
+        ijob: true,
+        indice: 0
+    },
+    "",
+    window.location.href
+);
+
 function selecionarTipoLogin(tipo) {
     const btnCliente = document.getElementById("btnCliente");
     const btnPrestador = document.getElementById("btnPrestador");
