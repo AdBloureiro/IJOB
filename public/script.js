@@ -189,36 +189,3 @@ function solicitarservico(){
     document.getElementById("Pagina_do_Cliente").style.display = "none";
     document.getElementById("Localizacao").style.display = "block";
 }
-// LOCALIZAÇÃO
-function localizacao() {
-    window.open("https://www.google.com/maps", "_blank");
-}
-//Confirmar localização
-function ConfirmarLocalizacao() {
-    const endereco = document.getElementById("enderecoServico");
-    const link = endereco.value.trim();
-    if (link === "") {
-        alert("Por favor, insira o endereço(link) do serviço.");
-        return;
-    }
-    //validação do endereço de link
-    try{
-        const url = new URL(link);
-         const dominioValido =
-            url.protocol === "https:" && (url.hostname === "google.com" || url.hostname.endsWith(".google.com") || url.hostname === "maps.app.goo.gl" || url.hostname === "goo.gl");
-    if (!dominioValido) {
-        alert("Por favor, insira um link válido do Google Maps.");
-        return;
-    }
-        }
-    catch (error) {
-        alert("O link informado é invalido!");
-    }
-    //guarda localização
-    window.localizacaoServico = link;
-    sessionStorage.setItem("localizacaoServico", link);
-    //direciona para a criação do serviço
-     document.getElementById("Localizacao").style.display = "none";
-    document.getElementById("criarservico").style.display = "block";
-
-}
