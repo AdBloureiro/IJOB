@@ -157,13 +157,11 @@ async function login() {
         document.getElementById("senha").value = "";
 
         // Abre a página conforme o tipo de conta
-        document.getElementById("loginOverlay").style.display = "none";
-
         if (resultado.usuario.tipo === "cliente") {
-            document.getElementById("Pagina_do_Cliente").style.display = "block";
-        } else {
-            document.getElementById("Pagina_do_Profissional").style.display = "block";
-        }
+    navegarPara("Pagina_do_Cliente");
+} else {
+    navegarPara("Pagina_do_Profissional");
+}
 
     } catch (erro) {
         console.error("Erro no login:", erro);
@@ -172,16 +170,14 @@ async function login() {
 }
 
 function firstlogin() {
-    const tipoLogin = document.getElementById("btnCliente").classList.contains("ativo") ? "cliente" : "prestador";
-    
-const clienteSelecionado = document.getElementById("btnCliente").classList.contains("ativo");
 
-    document.getElementById("loginOverlay").style.display = "none";
+    const clienteSelecionado =
+        document.getElementById("btnCliente").classList.contains("ativo");
 
     if (clienteSelecionado) {
-        document.getElementById("Cadastro_Cliente").style.display = "block";
+        navegarPara("Cadastro_Cliente");
     } else {
-        document.getElementById("Cadastro_Profissional").style.display = "block";
+        navegarPara("Cadastro_Profissional");
     }
 }
 function mostrarSenha(){
@@ -200,14 +196,14 @@ function mostrarSenha(){
 }
 function voltarLogin() {
 
-    document.getElementById("Cadastro_Cliente").style.display = "none";
-    document.getElementById("Cadastro_Profissional").style.display = "none";
-    document.getElementById("Pagina_do_Cliente").style.display = "none";
-    document.getElementById("Pagina_do_Profissional").style.display = "none";
-    document.getElementById("Localizacao").style.display = "none";
-    document.getElementById("criarservico").style.display = "none";
-
-    document.getElementById("loginOverlay").style.display = "block";
+    if (
+        indiceTelaIJOB > 0 &&
+        historicoTelasIJOB[indiceTelaIJOB - 1] === "loginOverlay"
+    ) {
+        window.history.back();
+    } else {
+        navegarPara("loginOverlay");
+    }
 }
 
 
@@ -279,7 +275,6 @@ async function cadastrarCliente() {
     // Etapa 4: voltar para o login
     voltarLogin();
 }
-function solicitarservico(){
-    document.getElementById("Pagina_do_Cliente").style.display = "none";
-    document.getElementById("Localizacao").style.display = "block";
+function solicitarservico() {
+    navegarPara("Localizacao");
 }
