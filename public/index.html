@@ -98,26 +98,99 @@
     <button type="button" class="btn-primary" onclick="solicitarservico()">Solicitar Serviço</button>
     <button type="button" class="btn-primary" onclick="Servicossolicitados()">Meus serviços</button>
     </div>
+
 <div id="Localizacao" class="Cadastro_Cliente" style="display: none;">
 
     <h3>Onde o serviço será realizado?</h3>
 
-    <button type="button" id="btnLocal" class="btn-primary" onclick="localizacao()">
-        <i class="fa-solid fa-location-crosshairs"></i>
-        Buscar localização
-    </button>
+    <div class="input-wrap">
+        <i class="fa-solid fa-envelopes-bulk"></i>
+        <input
+            type="text"
+            id="cepServico"
+            placeholder="CEP"
+            maxlength="9"
+            inputmode="numeric"
+            oninput="buscarCEP()"
+        >
+    </div>
 
-    <p></p>
+    <div class="input-wrap">
+        <i class="fa-solid fa-map"></i>
+        <input
+            type="text"
+            id="estadoServico"
+            placeholder="Estado"
+        >
+    </div>
+
+    <div class="input-wrap">
+        <i class="fa-solid fa-city"></i>
+        <input
+            type="text"
+            id="cidadeServico"
+            placeholder="Cidade"
+        >
+    </div>
 
     <div class="input-wrap">
         <i class="fa-solid fa-location-dot"></i>
-        <input type="text" id="enderecoServico" placeholder="Cole aqui o link do endereço">
+        <input
+            type="text"
+            id="bairroServico"
+            placeholder="Bairro"
+        >
     </div>
-    <button type="button" id="btnConfirmarLocalizacao" class="btn-primary" onclick="ConfirmarLocalizacao()">Confirmar Localização</button>
+
+    <div class="input-wrap">
+        <i class="fa-solid fa-road"></i>
+        <input
+            type="text"
+            id="ruaServico"
+            placeholder="Rua / Logradouro"
+        >
+    </div>
+
+    <div class="input-wrap">
+        <i class="fa-solid fa-house"></i>
+        <input
+            type="text"
+            id="numeroServico"
+            placeholder="Número do imóvel"
+        >
+    </div>
+
+    <div class="input-wrap">
+        <i class="fa-solid fa-building"></i>
+        <input
+            type="text"
+            id="complementoServico"
+            placeholder="Complemento (opcional)"
+        >
+    </div>
+
+    <div class="input-wrap">
+        <i class="fa-solid fa-signs-post"></i>
+        <input
+            type="text"
+            id="referenciaServico"
+            placeholder="Ponto de referência (opcional)"
+        >
+    </div>
 
     <p id="resultadoLocalizacao"></p>
 
+    <button
+        type="button"
+        id="btnConfirmarLocalizacao"
+        class="btn-primary"
+        onclick="ConfirmarLocalizacao()"
+    >
+        Confirmar localização
+    </button>
+
 </div>
+
     <div id="criarservico" class="Cadastro_Cliente" style="display: none;">
     <h1>Solicitar Serviço</h1>
     <select class="input-wrap">
