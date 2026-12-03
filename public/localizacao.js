@@ -122,6 +122,5 @@ function ConfirmarLocalizacao() {
         JSON.stringify(enderecoCompleto)
     );
 
-    document.getElementById("Localizacao").style.display = "none";
-    document.getElementById("criarservico").style.display = "block";
+    navegarPara("criarservico");
 }
