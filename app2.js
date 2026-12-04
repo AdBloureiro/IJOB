@@ -373,6 +373,30 @@ app.get('/sessao', (req, res) => {
         usuario: req.session.usuario
     });
 });
+// ========================================
+// ENCERRAR SESSÃO DO USUÁRIO
+// ========================================
+app.post('/logout', (req, res) => {
+    req.session.destroy((erro) => {
+        if (erro) {
+            console.error('Erro ao encerrar sessão:', erro);
+
+            return res.status(500).json({
+                mensagem: 'Não foi possível encerrar a sessão.'
+            });
+        }
+
+        res.clearCookie('ijob.sid', {
+            httpOnly: true,
+            secure: true,
+            sameSite: 'lax'
+        });
+
+        return res.status(200).json({
+            mensagem: 'Sessão encerrada com sucesso!'
+        });
+    });
+});
 // Recebe uma nova solicitação de serviço
 app.post('/solicitacoes', (req, res, next) => {
     upload.array('anexos', 5)(req, res, (erro) => {
