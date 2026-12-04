@@ -280,3 +280,73 @@ async function cadastrarCliente() {
 function solicitarservico() {
     navegarPara("Localizacao");
 }
+// ========================================
+// RESTAURAR TELA APÓS ATUALIZAR A PÁGINA
+// ========================================
+async function restaurarSessaoIJOB() {
+    try {
+        const resposta = await fetch('/sessao', {
+            method: 'GET',
+            credentials: 'same-origin'
+        });
+
+        if (!resposta.ok) {
+            sessionStorage.removeItem('telaAtualIJOB');
+            sessionStorage.removeItem('usuarioIJOB');
+
+            mostrarTelaIJOB('loginOverlay');
+            return;
+        }
+
+        const resultado = await resposta.json();
+
+        if (!resultado.autenticado) {
+            mostrarTelaIJOB('loginOverlay');
+            return;
+        }
+
+        const usuario = resultado.usuario;
+        const telaSalva = sessionStorage.getItem('telaAtualIJOB');
+
+        let telaInicial;
+
+        if (usuario.tipo === 'cliente') {
+            const telasPermitidas = [
+                'Pagina_do_Cliente',
+                'Localizacao',
+                'criarservico'
+            ];
+
+            telaInicial = telasPermitidas.includes(telaSalva)
+                ? telaSalva
+                : 'Pagina_do_Cliente';
+
+        } else if (usuario.tipo === 'prestador') {
+            telaInicial = 'Pagina_do_Profissional';
+
+        } else {
+            mostrarTelaIJOB('loginOverlay');
+            return;
+        }
+
+        sessionStorage.setItem(
+            'usuarioIJOB',
+            JSON.stringify(usuario)
+        );
+
+        historicoTelasIJOB = [telaInicial];
+        indiceTelaIJOB = 0;
+
+        window.history.replaceState(
+            { ijob: true, indice: 0 },
+            '',
+            window.location.href
+        );
+
+        mostrarTelaIJOB(telaInicial);
+
+    } catch (erro) {
+        console.error('Erro ao restaurar sessão:', erro);
+        mostrarTelaIJOB('loginOverlay');
+    }
+}
