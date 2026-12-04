@@ -358,3 +358,46 @@ async function restaurarSessaoIJOB() {
         mostrarTelaIJOB('loginOverlay');
     }
 }
+// ========================================
+// SAIR DA CONTA IJOB
+// ========================================
+async function sairIJOB() {
+    try {
+        const resposta = await fetch('/logout', {
+            method: 'POST',
+            credentials: 'same-origin'
+        });
+
+        const resultado = await resposta.json();
+
+        if (!resposta.ok) {
+            alert(resultado.mensagem || 'Erro ao encerrar sessão.');
+            return;
+        }
+
+        // Limpa dados temporários do usuário
+        sessionStorage.removeItem('usuarioIJOB');
+        sessionStorage.removeItem('telaAtualIJOB');
+        sessionStorage.removeItem('localizacaoServico');
+
+        // Reinicia o histórico de navegação
+        historicoTelasIJOB = ['loginOverlay'];
+        indiceTelaIJOB = 0;
+
+        window.history.replaceState(
+            { ijob: true, indice: 0 },
+            '',
+            window.location.href
+        );
+
+        mostrarTelaIJOB('loginOverlay');
+
+        // Limpa os campos de login
+        document.getElementById('email').value = '';
+        document.getElementById('senha').value = '';
+
+    } catch (erro) {
+        console.error('Erro ao sair:', erro);
+        alert('Não foi possível comunicar com o servidor.');
+    }
+}
