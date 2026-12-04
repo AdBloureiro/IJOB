@@ -87,13 +87,15 @@ window.addEventListener("popstate", function(event) {
 
 // Registra a primeira tela do IJOB
 window.history.replaceState(
-    {
-        ijob: true,
-        indice: 0
-    },
+    { ijob: true, indice: 0 },
     "",
     window.location.href
 );
+
+// Verifica a sessão e recupera a tela
+document.addEventListener('DOMContentLoaded', () => {
+    restaurarSessaoIJOB();
+});
 
 function selecionarTipoLogin(tipo) {
     const btnCliente = document.getElementById("btnCliente");
