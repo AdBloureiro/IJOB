@@ -304,7 +304,37 @@ app.post('/login', async (req, res) => {
             });
         }
 
-        // Login validado
+        
+// Login validado: cria uma nova sessão
+req.session.regenerate((erroSessao) => {
+
+    if (erroSessao) {
+        console.error('Erro ao criar sessão:', erroSessao);
+
+        return res.status(500).json({
+            mensagem: 'Não foi possível iniciar sua sessão.'
+        });
+    }
+
+    // Guarda os dados básicos do usuário na sessão do servidor
+    req.session.usuario = {
+        id: usuario.id,
+        tipo: usuario.tipo,
+        nome: usuario.nome,
+        email: usuario.email
+    };
+
+    // Salva a sessão no Neon antes de responder
+    req.session.save((erroSalvar) => {
+
+        if (erroSalvar) {
+            console.error('Erro ao salvar sessão:', erroSalvar);
+
+            return res.status(500).json({
+                mensagem: 'Não foi possível salvar sua sessão.'
+            });
+        }
+
         return res.status(200).json({
             mensagem: 'Login validado com sucesso!',
             usuario: {
@@ -314,6 +344,9 @@ app.post('/login', async (req, res) => {
                 email: usuario.email
             }
         });
+    });
+});
+
 
     } catch (erro) {
         console.error('Erro no login:', erro);
