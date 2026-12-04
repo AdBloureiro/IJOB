@@ -34,6 +34,46 @@ const ArquivoSolicitacoes = path.join(PastaDados, 'solicitacoes.json');
 const PastaAnexos = path.join(PastaDados, 'anexos');
 //permisão de receber dados JSON do front-end
 app.use(express.json());
+
+// ========================================
+// CONFIGURAÇÃO DAS SESSÕES DO IJOB
+// ========================================
+
+// Informa ao Express que estamos atrás do proxy do Render
+app.set('trust proxy', 1);
+
+// Verifica se a chave secreta foi configurada
+if (!process.env.SESSION_SECRET) {
+    throw new Error('SESSION_SECRET não foi configurada no Render.');
+}
+
+// Armazena as sessões no banco Neon
+app.use(session({
+
+    // Utiliza PostgreSQL para guardar as sessões
+    store: new PgSession({
+        pool: pool,
+        tableName: 'session',
+        createTableIfMissing: true
+    }),
+
+    // Chave secreta configurada no Render
+    secret: process.env.SESSION_SECRET,
+
+    // Configurações de armazenamento
+    resave: false,
+    saveUninitialized: false,
+
+    // Configurações do cookie
+    name: 'ijob.sid',
+    cookie: {
+        httpOnly: true,
+        secure: true,
+        sameSite: 'lax',
+        maxAge: 7 * 24 * 60 * 60 * 1000
+    }
+}));
+
 //bloqueio do acesso publico a pasta dados
 app.use('/dados', (req, res, next) => {
   res.sendStatus(404);
