@@ -31,9 +31,13 @@ function mostrarTelaIJOB(idTela) {
     if (telaEscolhida) {
         telaEscolhida.style.display = "block";
 
-        // Salva a última tela acessada
         sessionStorage.setItem("telaAtualIJOB", idTela);
-document.getElementById("loginOverlay").style.visibility = "visible";
+    }
+
+    const login = document.getElementById("loginOverlay");
+
+    if (login) {
+        login.style.visibility = "visible";
     }
 }
 
@@ -287,6 +291,7 @@ function solicitarservico() {
 // RESTAURAR TELA APÓS ATUALIZAR A PÁGINA
 // ========================================
 async function restaurarSessaoIJOB() {
+    document.getElementById("loginOverlay").style.visibility = "hidden";
     try {
         const resposta = await fetch('/sessao', {
             method: 'GET',
