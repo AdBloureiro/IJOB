@@ -18,7 +18,6 @@ let indiceTelaIJOB = 0;
 
 // Mostra somente a tela escolhida
 function mostrarTelaIJOB(idTela) {
-
     telasIJOB.forEach(id => {
         const tela = document.getElementById(id);
 
@@ -31,6 +30,9 @@ function mostrarTelaIJOB(idTela) {
 
     if (telaEscolhida) {
         telaEscolhida.style.display = "block";
+
+        // Salva a última tela acessada
+        sessionStorage.setItem("telaAtualIJOB", idTela);
     }
 }
 
