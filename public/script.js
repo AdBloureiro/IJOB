@@ -401,3 +401,43 @@ async function sairIJOB() {
         alert('Não foi possível comunicar com o servidor.');
     }
 }
+// ========================================
+// CONTROLE DE INATIVIDADE DO IJOB
+// ========================================
+
+let temporizadorInatividadeIJOB;
+
+const TEMPO_INATIVIDADE_IJOB = 30 * 60 * 1000;
+
+// Inicia ou reinicia a contagem
+function reiniciarTemporizadorIJOB() {
+    clearTimeout(temporizadorInatividadeIJOB);
+
+    temporizadorInatividadeIJOB = setTimeout(() => {
+        alert('Sua sessão foi encerrada por inatividade.');
+
+        sairIJOB();
+
+    }, TEMPO_INATIVIDADE_IJOB);
+}
+
+// Atividades que reiniciam o temporizador
+const eventosInatividadeIJOB = [
+    'click',
+    'touchstart',
+    'keydown',
+    'input',
+    'scroll'
+];
+
+eventosInatividadeIJOB.forEach(evento => {
+    document.addEventListener(evento, () => {
+
+        const usuario = sessionStorage.getItem('usuarioIJOB');
+
+        if (usuario) {
+            reiniciarTemporizadorIJOB();
+        }
+
+    }, { passive: true });
+});
