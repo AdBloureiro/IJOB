@@ -33,6 +33,7 @@ function mostrarTelaIJOB(idTela) {
 
         // Salva a última tela acessada
         sessionStorage.setItem("telaAtualIJOB", idTela);
+document.getElementById("loginOverlay").style.visibility = "visible";
     }
 }
 
