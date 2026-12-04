@@ -357,6 +357,22 @@ req.session.regenerate((erroSessao) => {
     }
 });
 
+// ========================================
+// VERIFICAR SESSÃO DO USUÁRIO
+// ========================================
+app.get('/sessao', (req, res) => {
+    if (!req.session || !req.session.usuario) {
+        return res.status(401).json({
+            autenticado: false,
+            mensagem: 'Nenhuma sessão ativa.'
+        });
+    }
+
+    return res.status(200).json({
+        autenticado: true,
+        usuario: req.session.usuario
+    });
+});
 // Recebe uma nova solicitação de serviço
 app.post('/solicitacoes', (req, res, next) => {
     upload.array('anexos', 5)(req, res, (erro) => {
