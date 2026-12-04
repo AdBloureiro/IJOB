@@ -161,6 +161,8 @@ async function login() {
             JSON.stringify(resultado.usuario)
         );
 
+// Inicia o controle de inatividade
+reiniciarTemporizadorIJOB();
         // Limpa os campos de login
         document.getElementById("email").value = "";
         document.getElementById("senha").value = "";
