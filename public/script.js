@@ -344,6 +344,8 @@ async function restaurarSessaoIJOB() {
             JSON.stringify(usuario)
         );
 
+// Reinicia o controle de inatividade
+reiniciarTemporizadorIJOB();
         historicoTelasIJOB = [telaInicial];
         indiceTelaIJOB = 0;
 
