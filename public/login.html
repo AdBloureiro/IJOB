@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102747">
+
+    <title>Entrar | Servoo</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div id="loginOverlay" class="screen-wrap">
+        <section class="auth-card">
+
+            <button class="back-link" type="button" onclick="voltarInicio()">
+                <i class="fa-solid fa-arrow-left"></i>
+                Voltar ao início
+            </button>
+
+            <div class="auth-brand">
+                <div class="brand-mark">
+                    <i class="fa-solid fa-link"></i>
+                </div>
+
+                <a class="logo" href="index.html">
+                    Serv<span>oo</span>
+                </a>
+
+                <p>Precisou, encontrou!</p>
+            </div>
+
+            <h1>Que bom ter você aqui!</h1>
+
+            <p class="auth-subtitle">
+                Entre para continuar e encontrar a solução ideal.
+            </p>
+
+            <div class="tipo-login" aria-label="Tipo de conta">
+
+                <button
+                    type="button"
+                    id="btnCliente"
+                    class="btn-tipo-login ativo"
+                    aria-pressed="true"
+                    onclick="selecionarTipoLogin('cliente')">
+
+                    <i class="fa-solid fa-user"></i>
+                    Cliente
+                </button>
+
+                <button
+                    type="button"
+                    id="btnPrestador"
+                    class="btn-tipo-login"
+                    aria-pressed="false"
+                    onclick="selecionarTipoLogin('prestador')">
+
+                    <i class="fa-solid fa-briefcase"></i>
+                    Profissional
+                </button>
+
+            </div>
+
+            <p id="textoTipoLogin" class="login-help">
+                Encontre o profissional certo para o seu serviço.
+            </p>
+
+            <div class="login-form">
+
+                <label class="field">
+                    <span>E-mail</span>
+
+                    <span class="input-wrap">
+                        <i class="fa-regular fa-envelope"></i>
+
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="seuemail@exemplo.com"
+                            autocomplete="username">
+                    </span>
+                </label>
+
+                <label class="field">
+                    <span>Senha</span>
+
+                    <span class="input-wrap">
+                        <i class="fa-solid fa-lock"></i>
+
+                        <input
+                            type="password"
+                            id="senha"
+                            placeholder="Digite sua senha"
+                            autocomplete="current-password">
+
+                        <button
+                            type="button"
+                            class="btnMostrarSenha"
+                            onclick="mostrarSenha()"
+                            aria-label="Mostrar senha">
+
+                            <i class="fa-regular fa-eye"></i>
+                        </button>
+                    </span>
+                </label>
+
+                <button
+                    type="button"
+                    id="btnLogin"
+                    class="btn-primary"
+                    onclick="login()">
+
+                    Entrar
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+                <button
+                    type="button"
+                    id="btnfirstlogin"
+                    class="btn-secondary"
+                    onclick="firstlogin()">
+
+                    Criar minha conta
+                </button>
+
+            </div>
+
+            <p class="secure-note">
+                <i class="fa-solid fa-shield-halved"></i>
+                Seus dados tratados com cuidado.
+            </p>
+
+        </section>
+    </div>
+
+    <script src="login.js"></script>
+
+</body>
+</html>
