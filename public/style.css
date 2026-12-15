@@ -1362,5 +1362,18 @@ textarea:focus {
     padding: 10px;
 }
 
+/* Ajuste do botão Voltar ao início */
+.auth-card .back-link {
+    margin-bottom: 0;
+    padding: 7px 11px;
+    font-size: 11px;
+}
+
+/* Reduz o espaço antes da logo */
+.auth-brand {
+    margin-top: 14px;
+}
+
+
 
 
