@@ -1316,4 +1316,51 @@ textarea:focus {
 
 }
 
+/* AJUSTES FINAIS DO LOGIN */
+
+/* Logo Servoo */
+.auth-brand .logo {
+    display: inline-block;
+    color: #102747 !important;
+    font-family: 'Manrope', sans-serif;
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -2px;
+    opacity: 1;
+    visibility: visible;
+}
+
+.auth-brand .logo span {
+    color: #35B7A0 !important;
+}
+
+/* Espaçamento dos campos e botões */
+.login-form {
+    gap: 12px;
+}
+
+/* Botão Entrar */
+.login-form #btnLogin {
+    display: flex;
+    width: 100%;
+    min-height: 48px;
+    margin: 2px 0 0;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border: none;
+    border-radius: 12px;
+    color: #ffffff;
+    background: #35B7A0;
+}
+
+/* Botão Criar minha conta */
+.login-form #btnfirstlogin {
+    width: 100%;
+    min-height: 46px;
+    margin: 0;
+    padding: 10px;
+}
+
+
 
