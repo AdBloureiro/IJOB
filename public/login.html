@@ -3,44 +3,53 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#102747">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <title>Entrar | Servoo</title>
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 
 <body>
 
-    <div id="loginOverlay" class="screen-wrap">
-        <section class="auth-card">
+<main class="login-screen">
 
-            <button class="back-link" type="button" onclick="voltarInicio()">
-                <i class="fa-solid fa-arrow-left"></i>
-                Voltar ao início
-            </button>
+    <section class="auth-card">
 
-            <div class="auth-brand">
-                <div class="brand-mark">
-                    <i class="fa-solid fa-link"></i>
-                </div>
+        <a href="index.html" class="back-link">
+            <i class="fa-solid fa-arrow-left"></i>
+            Voltar ao início
+        </a>
 
-                <a class="logo" href="index.html">
-                    Serv<span>oo</span>
-                </a>
+        <header class="auth-brand">
 
-                <p>Precisou, encontrou!</p>
+            <div class="brand-mark">
+                <i class="fa-solid fa-house-chimney"></i>
             </div>
 
+            <a href="index.html" class="logo">
+                Serv<span>oo</span>
+            </a>
+
+            <p>Precisou, encontrou!</p>
+
+        </header>
+
+        <div class="login-heading">
             <h1>Que bom ter você aqui!</h1>
+            <p>Entre para continuar e encontrar a solução ideal.</p>
+        </div>
 
-            <p class="auth-subtitle">
-                Entre para continuar e encontrar a solução ideal.
-            </p>
+        <div class="login-content">
 
-            <div class="tipo-login" aria-label="Tipo de conta">
+            <div class="tipo-login">
 
                 <button
                     type="button"
@@ -51,6 +60,7 @@
 
                     <i class="fa-solid fa-user"></i>
                     Cliente
+
                 </button>
 
                 <button
@@ -62,6 +72,7 @@
 
                     <i class="fa-solid fa-briefcase"></i>
                     Profissional
+
                 </button>
 
             </div>
@@ -73,6 +84,7 @@
             <div class="login-form">
 
                 <label class="field">
+
                     <span>E-mail</span>
 
                     <span class="input-wrap">
@@ -84,9 +96,11 @@
                             placeholder="seuemail@exemplo.com"
                             autocomplete="username">
                     </span>
+
                 </label>
 
                 <label class="field">
+
                     <span>Senha</span>
 
                     <span class="input-wrap">
@@ -105,8 +119,10 @@
                             aria-label="Mostrar senha">
 
                             <i class="fa-regular fa-eye"></i>
+
                         </button>
                     </span>
+
                 </label>
 
                 <button
@@ -117,6 +133,7 @@
 
                     Entrar
                     <i class="fa-solid fa-arrow-right"></i>
+
                 </button>
 
                 <button
@@ -126,19 +143,23 @@
                     onclick="firstlogin()">
 
                     Criar minha conta
+
                 </button>
 
             </div>
 
-            <p class="secure-note">
-                <i class="fa-solid fa-shield-halved"></i>
-                Seus dados tratados com cuidado.
-            </p>
+        </div>
 
-        </section>
-    </div>
+        <p class="secure-note">
+            <i class="fa-solid fa-shield-halved"></i>
+            Seus dados são tratados com cuidado.
+        </p>
 
-    <script src="login.js"></script>
+    </section>
+
+</main>
+
+<script src="login.js"></script>
 
 </body>
 </html>
