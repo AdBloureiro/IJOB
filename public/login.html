@@ -1,6 +1,7 @@
 
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,38 +18,34 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 
-<body>
+<body class="pagina-login">
 
-<main class="login-screen">
+    <main class="login-page">
 
-    <section class="auth-card">
+        <!-- CABEÇALHO COM A MARCA -->
+        <header class="login-hero">
 
-        <a href="index.html" class="back-link">
-            <i class="fa-solid fa-arrow-left"></i>
-            Voltar ao início
-        </a>
+            <div class="login-logo-area">
 
-        <header class="auth-brand">
+                <img
+                    src="logo-servoo.webp"
+                    alt="Símbolo oficial Servoo"
+                    class="login-logo-img">
 
-            <div class="brand-mark">
-                <i class="fa-solid fa-house-chimney"></i>
+                <div class="login-logo-text">
+                    <h1>Serv<span>oo</span></h1>
+                    <p>Precisou, encontrou!</p>
+                </div>
+
             </div>
-
-            <a href="index.html" class="logo">
-                Serv<span>oo</span>
-            </a>
-
-            <p>Precisou, encontrou!</p>
 
         </header>
 
-        <div class="login-heading">
-            <h1>Que bom ter você aqui!</h1>
-            <p>Entre para continuar e encontrar a solução ideal.</p>
-        </div>
 
-        <div class="login-content">
+        <!-- CONTEÚDO DO LOGIN -->
+        <section class="login-main">
 
+            <!-- SELEÇÃO DO TIPO DE USUÁRIO -->
             <div class="tipo-login">
 
                 <button
@@ -58,7 +55,7 @@
                     aria-pressed="true"
                     onclick="selecionarTipoLogin('cliente')">
 
-                    <i class="fa-solid fa-user"></i>
+                    <i class="fa-solid fa-user-group"></i>
                     Cliente
 
                 </button>
@@ -71,95 +68,122 @@
                     onclick="selecionarTipoLogin('prestador')">
 
                     <i class="fa-solid fa-briefcase"></i>
-                    Profissional
+                    Prestador
 
                 </button>
 
             </div>
 
+
+            <!-- TEXTO DE APRESENTAÇÃO -->
             <p id="textoTipoLogin" class="login-help">
                 Encontre o profissional certo para o seu serviço.
             </p>
 
+
+            <!-- FORMULÁRIO -->
             <div class="login-form">
 
-                <label class="field">
+                <!-- E-MAIL -->
+                <label class="login-input">
 
-                    <span>E-mail</span>
+                    <i class="fa-regular fa-envelope"></i>
 
-                    <span class="input-wrap">
-                        <i class="fa-regular fa-envelope"></i>
-
-                        <input
-                            type="email"
-                            id="email"
-                            placeholder="seuemail@exemplo.com"
-                            autocomplete="username">
-                    </span>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="E-mail"
+                        autocomplete="username">
 
                 </label>
 
-                <label class="field">
 
-                    <span>Senha</span>
+                <!-- SENHA -->
+                <label class="login-input">
 
-                    <span class="input-wrap">
-                        <i class="fa-solid fa-lock"></i>
+                    <i class="fa-solid fa-lock"></i>
 
-                        <input
-                            type="password"
-                            id="senha"
-                            placeholder="Digite sua senha"
-                            autocomplete="current-password">
+                    <input
+                        type="password"
+                        id="senha"
+                        placeholder="Senha"
+                        autocomplete="current-password">
 
-                        <button
-                            type="button"
-                            class="btnMostrarSenha"
-                            onclick="mostrarSenha()"
-                            aria-label="Mostrar senha">
+                    <button
+                        type="button"
+                        class="btnMostrarSenha"
+                        onclick="mostrarSenha()"
+                        aria-label="Mostrar senha">
 
-                            <i class="fa-regular fa-eye"></i>
+                        <i class="fa-regular fa-eye"></i>
 
-                        </button>
-                    </span>
+                    </button>
 
                 </label>
 
+
+                <!-- ENTRAR -->
                 <button
                     type="button"
                     id="btnLogin"
-                    class="btn-primary"
+                    class="btn-login-entrar"
                     onclick="login()">
 
                     Entrar
-                    <i class="fa-solid fa-arrow-right"></i>
 
                 </button>
 
+
+                <!-- SEPARADOR -->
+                <div class="login-divider">
+                    <span></span>
+                    <p>ou</p>
+                    <span></span>
+                </div>
+
+
+                <!-- LOGIN COM GOOGLE -->
                 <button
                     type="button"
-                    id="btnfirstlogin"
-                    class="btn-secondary"
-                    onclick="firstlogin()">
+                    class="btn-login-google"
+                    disabled
+                    title="Login com Google estará disponível futuramente">
 
-                    Criar minha conta
+                    <i class="fa-brands fa-google"></i>
+                    Entrar com Google
 
                 </button>
+
+
+                <!-- CADASTRO -->
+                <p class="login-register">
+                    Não tem uma conta?
+
+                    <button
+                        type="button"
+                        id="btnfirstlogin"
+                        onclick="firstlogin()">
+
+                        Cadastre-se
+
+                    </button>
+                </p>
 
             </div>
 
-        </div>
+        </section>
 
-        <p class="secure-note">
-            <i class="fa-solid fa-shield-halved"></i>
-            Seus dados são tratados com cuidado.
-        </p>
 
-    </section>
+        <!-- RODAPÉ DECORATIVO -->
+        <footer class="login-footer">
+            <div class="login-wave login-wave-blue"></div>
+            <div class="login-wave login-wave-green"></div>
+        </footer>
 
-</main>
+    </main>
 
-<script src="login.js"></script>
+
+    <script src="login.js"></script>
 
 </body>
 </html>
