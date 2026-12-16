@@ -1,6 +1,6 @@
 
 /* ========================================
-   CONFIGURAÇÕES GERAIS - SERVOO
+   1. CONFIGURAÇÕES GERAIS
 ======================================== */
 
 :root {
@@ -37,6 +37,10 @@ textarea {
     font-family: inherit;
 }
 
+button {
+    cursor: pointer;
+}
+
 textarea {
     resize: none;
     width: 100%;
@@ -56,7 +60,7 @@ textarea:focus {
 }
 
 /* ========================================
-   PÁGINA INICIAL
+   2. PÁGINA INICIAL
 ======================================== */
 
 .pagina-inicial {
@@ -129,7 +133,7 @@ textarea:focus {
 }
 
 /* ========================================
-   APRESENTAÇÃO / HERO
+   3. APRESENTAÇÃO / HERO
 ======================================== */
 
 .hero {
@@ -229,7 +233,7 @@ textarea:focus {
 }
 
 /* ========================================
-   ILUSTRAÇÃO DO HERO
+   4. ILUSTRAÇÃO DO HERO
 ======================================== */
 
 .hero-art {
@@ -317,7 +321,7 @@ textarea:focus {
 }
 
 /* ========================================
-   SEÇÕES GERAIS
+   5. SEÇÕES GERAIS
 ======================================== */
 
 .section {
@@ -350,7 +354,7 @@ textarea:focus {
 }
 
 /* ========================================
-   CATEGORIAS
+   6. CATEGORIAS
 ======================================== */
 
 .categories-section {
@@ -409,7 +413,7 @@ textarea:focus {
 }
 
 /* ========================================
-   PROFISSIONAIS
+   7. PROFISSIONAIS
 ======================================== */
 
 .professionals-section {
@@ -450,7 +454,7 @@ textarea:focus {
 }
 
 /* ========================================
-   CHAMADA PARA PROFISSIONAIS
+   8. CHAMADA PARA PROFISSIONAIS
 ======================================== */
 
 .join-banner {
@@ -507,7 +511,7 @@ textarea:focus {
 }
 
 /* ========================================
-   RODAPÉ
+   9. RODAPÉ
 ======================================== */
 
 .footer {
@@ -530,7 +534,7 @@ textarea:focus {
 }
 
 /* ========================================
-   BOTÃO DE ENVIO DE FOTO
+   10. BOTÃO DE ENVIO DE FOTO
 ======================================== */
 
 .btn-camera-upload {
@@ -546,7 +550,6 @@ textarea:focus {
     border-radius: 8px;
     background-color: #f4f7fa;
     color: var(--azul);
-    cursor: pointer;
     font-size: 14px;
     transition: background 0.2s, border-color 0.2s;
 }
@@ -557,173 +560,326 @@ textarea:focus {
 }
 
 /* ========================================
-   LOGIN
+   11. LOGIN SERVOO
 ======================================== */
 
 .login-screen {
     width: 100%;
-    max-width: 420px;
-    margin: 40px auto;
+    min-height: 100vh;
+    margin: 0;
+    padding: 25px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--fundo);
 }
 
-.login-card {
-    padding: 30px;
-    border: 1px solid var(--borda);
-    border-radius: 14px;
-    background-color: var(--branco);
-    box-shadow: var(--sombra);
+.auth-card {
+    width: 100%;
+    max-width: 430px;
+    padding: 24px 26px 28px;
+    border: 1px solid #e8edf2;
+    border-radius: 24px;
+    background: var(--branco);
+    box-shadow: 0 12px 35px rgba(16, 39, 71, 0.08);
 }
 
-.login-header {
-    margin-bottom: 25px;
+/* VOLTAR AO INÍCIO */
+
+.auth-card .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 8px 11px;
+    border: 1px solid #e1e6ec;
+    border-radius: 9px;
+    color: #526276;
+    background: var(--branco);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.auth-card .back-link:hover {
+    color: var(--verde);
+    border-color: var(--verde);
+    background: #f5fbfa;
+}
+
+/* LOGO */
+
+.auth-brand {
+    margin: 25px 0 24px;
     text-align: center;
 }
 
-.login-title {
-    margin: 0;
-    color: var(--azul);
-    font-size: 36px;
-    font-weight: 700;
-}
-
-/* SELETOR DE TIPO DE CONTA */
-
-.tipo-login {
-    width: 100%;
-    margin-bottom: 12px;
-    padding: 3px;
+.auth-brand .brand-mark {
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 10px;
     display: flex;
-    gap: 3px;
-    border: 1px solid var(--verde);
-    border-radius: 8px;
-    background-color: #e8f8f4;
-}
-
-.btn-tipo-login {
-    flex: 1;
-    padding: 8px 5px;
-    border: none;
-    border-radius: 5px;
-    background-color: transparent;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 17px;
+    background: var(--branco);
     color: var(--azul);
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background-color 0.2s, color 0.2s;
+    font-size: 30px;
 }
 
-.btn-tipo-login i {
+.auth-brand .brand-mark img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.auth-brand .logo {
+    display: inline-block;
+    color: var(--azul);
+    font-family: 'Manrope', sans-serif;
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: -2px;
+    text-decoration: none;
+    opacity: 1;
+    visibility: visible;
+}
+
+.auth-brand .logo span {
+    color: var(--verde);
+}
+
+.auth-brand p {
+    margin: 2px 0 0;
+    color: var(--texto-secundario);
+    font-size: 12px;
+}
+
+/* TÍTULO DO LOGIN */
+
+.login-heading {
+    margin-bottom: 23px;
+    text-align: center;
+}
+
+.login-heading h1 {
+    margin: 0 0 8px;
+    color: var(--azul);
+    font-family: 'Manrope', sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.login-heading p {
+    margin: 0;
+    color: var(--texto-secundario);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* CONTEÚDO */
+
+.login-content {
+    width: 100%;
+    max-width: 340px;
+    margin: 0 auto;
+}
+
+/* SELETOR CLIENTE / PROFISSIONAL */
+
+.login-content .tipo-login {
+    width: 100%;
+    margin: 0;
+    padding: 5px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    border: 1px solid var(--verde);
+    border-radius: 13px;
+    background: #edf5f5;
+}
+
+.login-content .btn-tipo-login {
+    min-width: 0;
+    min-height: 46px;
+    padding: 9px 5px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    color: #697586;
+    background: transparent;
+    font-size: 12px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.login-content .btn-tipo-login i {
     margin-right: 5px;
 }
 
-.btn-tipo-login:hover {
-    background-color: #d5f1e9;
-}
-
-.btn-tipo-login.ativo {
-    background-color: var(--verde);
+.login-content .btn-tipo-login.ativo {
+    border-color: #e1e6ec;
     color: var(--azul);
+    background: var(--branco);
+    box-shadow: 0 2px 7px rgba(16, 39, 71, 0.08);
 }
 
-#textoTipoLogin {
-    margin: 0 0 22px;
+/* TEXTO DE ORIENTAÇÃO */
+
+.login-help {
+    min-height: 20px;
+    margin: 14px 0 20px;
     color: var(--texto-secundario);
     text-align: center;
-    font-size: 13px;
+    font-size: 12px;
 }
 
 /* FORMULÁRIO */
 
-.login-form {
+.login-content .login-form {
+    width: 100%;
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 13px;
 }
 
 /* CAMPOS */
 
-.input-wrap {
+.login-content .field {
     width: 100%;
-    min-height: 46px;
+    display: grid;
+    gap: 7px;
+    color: #42536a;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.login-content .input-wrap {
+    width: 100%;
+    min-height: 49px;
     padding: 0 12px;
     display: flex;
     align-items: center;
-    border: 1px solid var(--borda);
-    border-radius: 8px;
-    background-color: var(--branco);
-    transition: border-color 0.2s;
+    gap: 10px;
+    border: 1px solid #dce3e9;
+    border-radius: 12px;
+    background: var(--branco);
+    color: #8391a2;
+    transition: .2s;
 }
 
-.input-wrap:focus-within {
+.login-content .input-wrap:focus-within {
     border-color: var(--verde);
+    box-shadow: 0 0 0 3px rgba(53, 183, 160, 0.10);
 }
 
-.input-icon {
-    margin-right: 10px;
-    color: var(--verde);
+.login-content .input-wrap > i {
+    flex-shrink: 0;
+    color: #8492a2;
+    font-size: 14px;
 }
 
-.input-wrap input {
+.login-content .input-wrap input {
     flex: 1;
-    min-width: 0;
     width: 100%;
-    padding: 12px 0;
+    min-width: 0;
+    height: 46px;
+    padding: 0;
     border: none;
     outline: none;
     background: transparent;
     color: var(--texto);
-    font-size: 14px;
+    font-size: 13px;
 }
 
-.input-wrap input::placeholder {
+.login-content .input-wrap input::placeholder {
     color: #929ba7;
 }
 
 /* MOSTRAR SENHA */
 
-.btnMostrarSenha {
+.login-content .btnMostrarSenha {
+    flex-shrink: 0;
     width: auto;
     min-height: auto;
-    padding: 0 4px;
+    padding: 5px;
     border: none;
     background: transparent;
-    color: var(--azul);
+    color: #8492a2;
     font-size: 16px;
-    cursor: pointer;
 }
 
-.btnMostrarSenha:hover {
+.login-content .btnMostrarSenha:hover {
     background: transparent;
     color: var(--verde);
     transform: none;
 }
 
-.btnMostrarSenha:focus {
-    box-shadow: none;
-}
+/* BOTÃO ENTRAR */
 
-/* BOTÃO PRINCIPAL */
-
-.btn-primary {
+.login-content #btnLogin {
     width: 100%;
-    padding: 13px;
+    min-height: 52px;
+    margin: 3px 0 0;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
     border: none;
-    border-radius: 8px;
-    background-color: var(--verde);
-    color: var(--azul);
-    font-size: 16px;
+    border-radius: 28px;
+    background: var(--azul);
+    color: var(--branco);
+    font-size: 15px;
     font-weight: 700;
-    cursor: pointer;
-    transition: background-color 0.2s;
+    transition: .2s;
 }
 
-.btn-primary:hover {
-    background-color: #50cbb5;
+.login-content #btnLogin:hover {
+    background: #193b60;
+    transform: translateY(-1px);
+}
+
+/* BOTÃO CRIAR CONTA */
+
+.login-content #btnfirstlogin {
+    width: 100%;
+    min-height: 46px;
+    margin: 0;
+    padding: 10px;
+    border: 1px solid #dce3e9;
+    border-radius: 25px;
+    background: var(--branco);
+    color: var(--azul);
+    font-size: 13px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.login-content #btnfirstlogin:hover {
+    border-color: var(--verde);
+    color: #168f80;
+    background: #f5fbfa;
+}
+
+/* AVISO DE SEGURANÇA */
+
+.secure-note {
+    margin: 20px 0 0;
+    color: #8995a3;
+    text-align: center;
+    font-size: 11px;
+}
+
+.secure-note i {
+    margin-right: 5px;
+    color: var(--verde);
 }
 
 /* ========================================
-   CADASTROS
+   12. CADASTROS
 ======================================== */
 
 .Cadastro_Cliente,
@@ -734,7 +890,7 @@ textarea:focus {
     margin: 40px auto;
     padding: 35px;
     border-radius: 16px;
-    background-color: var(--branco);
+    background: var(--branco);
     box-shadow: var(--sombra);
 }
 
@@ -756,7 +912,7 @@ textarea:focus {
     padding: 0 14px;
     border: 1px solid var(--borda);
     border-radius: 8px;
-    background-color: var(--branco);
+    background: var(--branco);
     color: var(--texto);
     font-size: 14px;
     outline: none;
@@ -774,8 +930,6 @@ textarea:focus {
     color: #929ba7;
 }
 
-/* BOTÕES DE CADASTRO */
-
 .Cadastro_Cliente button,
 .Cadastro_Profissional button {
     display: block;
@@ -784,35 +938,32 @@ textarea:focus {
     margin-top: 8px;
     border: none;
     border-radius: 8px;
-    background-color: var(--verde);
+    background: var(--verde);
     color: var(--azul);
     font-size: 15px;
     font-weight: 700;
-    cursor: pointer;
-    transition: background-color 0.2s, transform 0.2s;
+    transition: .2s;
 }
 
 .Cadastro_Cliente button:hover,
 .Cadastro_Profissional button:hover {
-    background-color: #50cbb5;
+    background: #50cbb5;
     transform: translateY(-1px);
 }
 
-/* BOTÃO VOLTAR */
-
 .Cadastro_Cliente button.btnVoltar,
 .Cadastro_Profissional button.btnVoltar {
-    background-color: #e3e7ed;
+    background: #e3e7ed;
     color: var(--azul);
 }
 
 .Cadastro_Cliente button.btnVoltar:hover,
 .Cadastro_Profissional button.btnVoltar:hover {
-    background-color: #d2d9e2;
+    background: #d2d9e2;
 }
 
 /* ========================================
-   RESPONSIVIDADE
+   13. RESPONSIVIDADE - TABLETS
 ======================================== */
 
 @media (max-width: 900px) {
@@ -847,6 +998,10 @@ textarea:focus {
         grid-template-columns: repeat(2, 1fr);
     }
 }
+
+/* ========================================
+   14. RESPONSIVIDADE - CELULARES
+======================================== */
 
 @media (max-width: 650px) {
 
@@ -884,10 +1039,12 @@ textarea:focus {
         padding: 55px 7% 35px;
         flex-direction: column;
         align-items: stretch;
-        gap: 20px;
+        gap: 25px;
     }
 
     .hero-content {
+        flex: none;
+        width: 100%;
         max-width: none;
     }
 
@@ -900,12 +1057,13 @@ textarea:focus {
     }
 
     .hero-art {
+        flex: none;
+        position: relative;
         width: 100%;
         max-width: 360px;
         height: 290px;
-        margin: 0 auto;
-        transform: scale(0.85);
-        transform-origin: top center;
+        margin: 10px auto 0;
+        transform: none;
     }
 
     .section {
@@ -952,10 +1110,54 @@ textarea:focus {
     .footer {
         padding: 25px 7%;
     }
+
+    /* CADASTROS */
+
+    .Cadastro_Cliente,
+    .Cadastro_Profissional {
+        width: calc(100% - 30px);
+        margin: 20px auto;
+        padding: 25px 20px;
+    }
+
+    .Cadastro_Cliente h1,
+    .Cadastro_Profissional h1 {
+        font-size: 22px;
+    }
+
+    /* LOGIN */
+
+    .login-screen {
+        min-height: 100vh;
+        padding: 0;
+        align-items: stretch;
+    }
+
+    .auth-card {
+        width: 100%;
+        max-width: none;
+        min-height: 100vh;
+        padding: 22px 24px 28px;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .auth-brand {
+        margin: 25px 0 24px;
+    }
+
+    .login-content {
+        max-width: 100%;
+    }
+
+    .login-heading h1 {
+        font-size: 22px;
+    }
 }
 
 /* ========================================
-   AJUSTES PARA CELULARES PEQUENOS
+   15. CELULARES PEQUENOS
 ======================================== */
 
 @media (max-width: 380px) {
@@ -984,396 +1186,16 @@ textarea:focus {
         font-size: 10px;
     }
 
-    .login-card {
-        padding: 22px 18px;
-    }
-
-    .login-title {
-        font-size: 32px;
-    }
-}
-
-/* ========================================
-   RESPONSIVIDADE DOS CADASTROS E LOGIN
-======================================== */
-
-@media (max-width: 520px) {
-
-    .login-screen {
-        margin: 20px auto;
-        padding: 0 10px;
-    }
-
-    .login-card {
-        padding: 22px 18px;
-    }
-
-    .login-title {
-        font-size: 32px;
-    }
-
-    .Cadastro_Cliente,
-    .Cadastro_Profissional {
-        width: calc(100% - 30px);
-        margin: 20px auto;
-        padding: 25px 20px;
-    }
-
-    .Cadastro_Cliente h1,
-    .Cadastro_Profissional h1 {
-        font-size: 22px;
-    }
-}
-
-/* ========================================
-   CORREÇÃO DA ILUSTRAÇÃO NO CELULAR
-======================================== */
-
-@media (max-width: 650px) {
-
-    .hero {
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 25px;
-    }
-
-    .hero-content {
-        flex: none;
-        width: 100%;
-    }
-
-    .hero-art {
-        flex: none;
-        position: relative;
-        width: 100%;
-        max-width: 360px;
-        height: 290px;
-        margin: 10px auto 0;
-        transform: none;
-    }
-
-}
-
-/* =================================
-   LOGIN SERVOO - AJUSTE VISUAL
-================================= */
-
-.login-screen {
-    min-height: 100vh;
-    width: 100%;
-    padding: 35px 18px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background:
-        radial-gradient(circle at 10% 10%, #e5f5f2, transparent 34%),
-        var(--background);
-}
-
-.auth-card {
-    width: min(100%, 460px);
-    padding: 34px 30px;
-    border: 1px solid #e8edf2;
-    border-radius: 24px;
-    background: #ffffff;
-    box-shadow: 0 18px 50px rgba(16, 39, 71, .10);
-}
-
-.back-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    padding: 9px 13px;
-    border: 1px solid #e5eaf0;
-    border-radius: 10px;
-    color: #718096;
-    background: #ffffff;
-    text-decoration: none;
-    font-size: 12px;
-    font-weight: 700;
-    transition: .2s;
-}
-
-.back-link:hover {
-    color: var(--teal-dark);
-    border-color: var(--teal);
-    background: #f5fbfa;
-}
-
-.auth-brand {
-    text-align: center;
-    margin: 22px 0 24px;
-}
-
-.brand-mark {
-    width: 54px;
-    height: 54px;
-    margin: 0 auto 9px;
-    display: grid;
-    place-items: center;
-    border-radius: 17px;
-    color: #ffffff;
-    background: var(--navy);
-    font-size: 22px;
-}
-
-.auth-brand .logo {
-    font-size: 32px;
-}
-
-.auth-brand p {
-    margin: 2px 0 0;
-    color: var(--muted);
-    font-size: 12px;
-}
-
-.login-heading {
-    text-align: center;
-    margin-bottom: 25px;
-}
-
-.login-heading h1 {
-    margin: 0 0 8px;
-    color: var(--navy);
-    font: 800 25px 'Manrope', sans-serif;
-}
-
-.login-heading p {
-    margin: 0;
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 1.5;
-}
-
-/* Limita a largura dos campos e botões */
-
-.login-content {
-    width: 100%;
-    max-width: 340px;
-    margin: 0 auto;
-}
-
-.tipo-login {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 9px;
-    padding: 5px;
-    border-radius: 13px;
-    background: #f1f4f7;
-}
-
-.btn-tipo-login {
-    border: 1px solid transparent;
-    border-radius: 10px;
-    padding: 12px 8px;
-    color: #687789;
-    background: transparent;
-    font-size: 13px;
-    font-weight: 700;
-    transition: .2s;
-}
-
-.btn-tipo-login i {
-    margin-right: 6px;
-}
-
-.btn-tipo-login.ativo {
-    color: var(--navy);
-    border-color: #dfe8ed;
-    background: #ffffff;
-    box-shadow: 0 3px 10px rgba(16, 39, 71, .06);
-}
-
-.login-help {
-    min-height: 20px;
-    margin: 14px 0 20px;
-    color: var(--muted);
-    font-size: 12px;
-    text-align: center;
-}
-
-.login-form {
-    display: grid;
-    gap: 16px;
-}
-
-.field {
-    display: grid;
-    gap: 8px;
-    color: #42536a;
-    font-size: 12px;
-    font-weight: 700;
-}
-
-.input-wrap {
-    min-height: 50px;
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    padding: 0 14px;
-    border: 1px solid #dfe5ec;
-    border-radius: 12px;
-    background: #ffffff;
-    color: #8391a2;
-    transition: .2s;
-}
-
-.input-wrap:focus-within {
-    border-color: var(--teal);
-    box-shadow: 0 0 0 3px rgba(53, 183, 160, .12);
-}
-
-.input-wrap input {
-    width: 100%;
-    min-width: 0;
-    padding: 13px 0;
-    border: 0;
-    outline: 0;
-    color: var(--text);
-    background: transparent;
-    font-size: 13px;
-}
-
-.btnMostrarSenha {
-    display: grid;
-    place-items: center;
-    padding: 5px;
-    border: 0;
-    color: #8190a0;
-    background: transparent;
-}
-
-.login-form .btn-primary,
-.login-form .btn-secondary {
-    width: 100%;
-    min-height: 48px;
-    border-radius: 12px;
-    font-size: 13px;
-    font-weight: 800;
-}
-
-.login-form .btn-primary {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    border: 0;
-    color: #ffffff;
-    background: var(--teal);
-}
-
-.login-form .btn-primary:hover {
-    background: var(--teal-dark);
-    transform: translateY(-1px);
-}
-
-.login-form .btn-secondary {
-    border: 1px solid #dce4ec;
-    color: var(--navy);
-    background: #ffffff;
-    transition: .2s;
-}
-
-.login-form .btn-secondary:hover {
-    border-color: var(--teal);
-    color: var(--teal-dark);
-    background: #f5fbfa;
-}
-
-.secure-note {
-    margin: 24px 0 0;
-    color: #8a98a8;
-    text-align: center;
-    font-size: 11px;
-}
-
-.secure-note i {
-    margin-right: 5px;
-    color: var(--teal-dark);
-}
-
-/* Ajustes para celular */
-
-@media (max-width: 480px) {
-
-    .login-screen {
-        padding: 18px 12px;
-    }
-
     .auth-card {
-        padding: 25px 19px;
-        border-radius: 20px;
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    .auth-brand .logo {
+        font-size: 33px;
     }
 
     .login-heading h1 {
-        font-size: 22px;
+        font-size: 21px;
     }
-
-    .auth-brand {
-        margin: 19px 0 22px;
-    }
-
 }
-
-/* AJUSTES FINAIS DO LOGIN */
-
-/* Logo Servoo */
-.auth-brand .logo {
-    display: inline-block;
-    color: #102747 !important;
-    font-family: 'Manrope', sans-serif;
-    font-size: 34px;
-    font-weight: 800;
-    letter-spacing: -2px;
-    opacity: 1;
-    visibility: visible;
-}
-
-.auth-brand .logo span {
-    color: #35B7A0 !important;
-}
-
-/* Espaçamento dos campos e botões */
-.login-form {
-    gap: 12px;
-}
-
-/* Botão Entrar */
-.login-form #btnLogin {
-    display: flex;
-    width: 100%;
-    min-height: 48px;
-    margin: 2px 0 0;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    border: none;
-    border-radius: 12px;
-    color: #ffffff;
-    background: #35B7A0;
-}
-
-/* Botão Criar minha conta */
-.login-form #btnfirstlogin {
-    width: 100%;
-    min-height: 46px;
-    margin: 0;
-    padding: 10px;
-}
-
-/* Ajuste do botão Voltar ao início */
-.auth-card .back-link {
-    margin-bottom: 0;
-    padding: 7px 11px;
-    font-size: 11px;
-}
-
-/* Reduz o espaço antes da logo */
-.auth-brand {
-    margin-top: 2px;
-}
-
-
-
-
