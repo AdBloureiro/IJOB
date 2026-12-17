@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Criar conta | Servoo</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body class="pagina-cadastro">
+
+    <main class="cadastro-page">
+
+        <!-- CABEÇALHO -->
+        <header class="cadastro-hero">
+
+            <a href="index.html" class="cadastro-voltar">
+                <i class="fa-solid fa-arrow-left"></i>
+                Voltar ao início
+            </a>
+
+            <div class="cadastro-marca">
+
+                <img
+                    src="logo_servoo_light.webp"
+                    alt="Logo Servoo">
+
+                <h1>Serv<span>oo</span></h1>
+
+                <p>Precisou, encontrou!</p>
+
+            </div>
+
+        </header>
+
+
+        <!-- FORMULÁRIO -->
+        <section class="cadastro-main">
+
+            <div class="cadastro-titulo">
+
+                <span class="cadastro-etiqueta">
+                    <i class="fa-solid fa-user"></i>
+                    CONTA DE CLIENTE
+                </span>
+
+                <h2>Crie sua conta</h2>
+
+                <p>
+                    Cadastre-se para solicitar serviços
+                    e encontrar profissionais.
+                </p>
+
+            </div>
+
+
+            <form id="formCadastroCliente">
+
+                <label class="cadastro-campo">
+
+                    <span>Nome completo</span>
+
+                    <div class="cadastro-input">
+                        <i class="fa-regular fa-user"></i>
+
+                        <input
+                            type="text"
+                            id="nome_cliente"
+                            placeholder="Digite seu nome completo"
+                            autocomplete="name"
+                            required>
+                    </div>
+
+                </label>
+
+
+                <label class="cadastro-campo">
+
+                    <span>E-mail</span>
+
+                    <div class="cadastro-input">
+                        <i class="fa-regular fa-envelope"></i>
+
+                        <input
+                            type="email"
+                            id="Email_Cliente"
+                            placeholder="Digite seu e-mail"
+                            autocomplete="email"
+                            required>
+                    </div>
+
+                </label>
+
+
+                <label class="cadastro-campo">
+
+                    <span>Telefone / WhatsApp</span>
+
+                    <div class="cadastro-input">
+                        <i class="fa-solid fa-phone"></i>
+
+                        <input
+                            type="tel"
+                            id="Contato_Cliente"
+                            placeholder="(00) 00000-0000"
+                            autocomplete="tel"
+                            required>
+                    </div>
+
+                </label>
+
+
+                <label class="cadastro-campo">
+
+                    <span>Senha</span>
+
+                    <div class="cadastro-input">
+                        <i class="fa-solid fa-lock"></i>
+
+                        <input
+                            type="password"
+                            id="Senha_Cliente"
+                            placeholder="Crie uma senha"
+                            autocomplete="new-password"
+                            required>
+                    </div>
+
+                </label>
+
+
+                <label class="cadastro-campo">
+
+                    <span>Confirmar senha</span>
+
+                    <div class="cadastro-input">
+                        <i class="fa-solid fa-lock"></i>
+
+                        <input
+                            type="password"
+                            id="Confirmar_Senha_Cliente"
+                            placeholder="Digite a senha novamente"
+                            autocomplete="new-password"
+                            required>
+                    </div>
+
+                </label>
+
+
+                <button type="submit" class="btn-cadastro">
+                    Criar minha conta
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+            </form>
+
+
+            <p class="cadastro-login">
+                Já tem uma conta?
+
+                <a href="login.html">Entrar</a>
+            </p>
+
+        </section>
+
+
+        <!-- RODAPÉ -->
+        <footer class="cadastro-footer">
+            <div class="cadastro-onda cadastro-onda-azul"></div>
+            <div class="cadastro-onda cadastro-onda-verde"></div>
+        </footer>
+
+    </main>
+
+    <script src="cadastro-cliente.js"></script>
+
+</body>
+</html>
