@@ -1,0 +1,333 @@
+
+/* ========================================
+   CADASTRO DE CLIENTE - SERVOO
+======================================== */
+
+/* CONFIGURAÇÕES GERAIS */
+* {
+    box-sizing: border-box;
+}
+
+body.pagina-cadastro {
+    margin: 0;
+    padding: 30px 16px;
+    min-height: 100vh;
+    font-family: "DM Sans", sans-serif;
+    background-color: #f1f4f8;
+    color: #263445;
+}
+
+/* ESTRUTURA PRINCIPAL */
+.cadastro-page {
+    position: relative;
+    width: 100%;
+    max-width: 560px;
+    min-height: 850px;
+    margin: 0 auto;
+    overflow: hidden;
+    background-color: #ffffff;
+    border-radius: 28px;
+    box-shadow: 0 12px 40px rgba(16, 39, 71, 0.10);
+}
+
+/* CABEÇALHO */
+.cadastro-hero {
+    position: relative;
+    min-height: 245px;
+    padding: 22px 30px 35px;
+    background: linear-gradient(135deg, #102747, #183b64);
+    color: #ffffff;
+}
+
+.cadastro-voltar {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.cadastro-voltar:hover {
+    color: #35b7a0;
+}
+
+/* MARCA */
+.cadastro-marca {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 20px;
+    text-align: center;
+}
+
+.cadastro-marca img {
+    width: 78px;
+    height: 78px;
+    object-fit: contain;
+    border-radius: 20px;
+    margin-bottom: 7px;
+}
+
+.cadastro-marca h1 {
+    margin: 0;
+    font-family: "Manrope", sans-serif;
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: #ffffff;
+}
+
+.cadastro-marca h1 span {
+    color: #35b7a0;
+}
+
+.cadastro-marca p {
+    margin: 2px 0 0;
+    font-size: 12px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* ÁREA DO FORMULÁRIO */
+.cadastro-main {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 410px;
+    margin: 0 auto;
+    padding: 32px 24px 105px;
+}
+
+/* TÍTULO */
+.cadastro-titulo {
+    margin-bottom: 25px;
+}
+
+.cadastro-etiqueta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 13px;
+    padding: 7px 12px;
+    border-radius: 20px;
+    background-color: #e8f7f4;
+    color: #218f7e;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+}
+
+.cadastro-titulo h2 {
+    margin: 0 0 7px;
+    color: #102747;
+    font-family: "Manrope", sans-serif;
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -0.7px;
+}
+
+.cadastro-titulo p {
+    margin: 0;
+    color: #697586;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* CAMPOS */
+#formCadastroCliente {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.cadastro-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.cadastro-campo > span {
+    color: #263445;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.cadastro-input {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 49px;
+    padding: 0 14px;
+    gap: 11px;
+    border: 1px solid #e1e7ed;
+    border-radius: 11px;
+    background-color: #f9fafc;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease,
+                background-color 0.2s ease;
+}
+
+.cadastro-input:focus-within {
+    border-color: #35b7a0;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(53, 183, 160, 0.12);
+}
+
+.cadastro-input > i {
+    flex-shrink: 0;
+    color: #8b98a8;
+    font-size: 15px;
+}
+
+.cadastro-input input {
+    width: 100%;
+    min-width: 0;
+    height: 46px;
+    padding: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #263445;
+    font-family: "DM Sans", sans-serif;
+    font-size: 13px;
+}
+
+.cadastro-input input::placeholder {
+    color: #a7adb5;
+    opacity: 1;
+}
+
+/* BOTÃO CADASTRAR */
+.btn-cadastro {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 51px;
+    margin-top: 7px;
+    border: none;
+    border-radius: 12px;
+    background-color: #35b7a0;
+    color: #ffffff;
+    font-family: "DM Sans", sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background-color 0.2s ease,
+                transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.btn-cadastro:hover {
+    background-color: #269d89;
+    box-shadow: 0 6px 15px rgba(53, 183, 160, 0.22);
+    transform: translateY(-1px);
+}
+
+.btn-cadastro:active {
+    transform: translateY(0);
+}
+
+/* LINK PARA LOGIN */
+.cadastro-login {
+    margin: 23px 0 0;
+    text-align: center;
+    color: #697586;
+    font-size: 12px;
+}
+
+.cadastro-login a {
+    margin-left: 4px;
+    color: #218f7e;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.cadastro-login a:hover {
+    text-decoration: underline;
+}
+
+/* RODAPÉ DECORATIVO */
+.cadastro-footer {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 75px;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.cadastro-onda {
+    position: absolute;
+    width: 120%;
+    height: 100px;
+    left: -10%;
+    border-radius: 50% 50% 0 0;
+}
+
+.cadastro-onda-azul {
+    bottom: -67px;
+    background-color: #102747;
+    transform: rotate(-3deg);
+}
+
+.cadastro-onda-verde {
+    bottom: -83px;
+    background-color: #35b7a0;
+    transform: rotate(3deg);
+}
+
+/* RESPONSIVIDADE - TABLETS E CELULARES */
+@media (max-width: 650px) {
+    body.pagina-cadastro {
+        padding: 0;
+        background-color: #ffffff;
+    }
+
+    .cadastro-page {
+        min-height: 100vh;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .cadastro-hero {
+        min-height: 225px;
+        padding: 20px 22px 30px;
+    }
+
+    .cadastro-marca {
+        margin-top: 15px;
+    }
+
+    .cadastro-main {
+        padding: 29px 25px 105px;
+    }
+}
+
+/* CELULARES PEQUENOS */
+@media (max-width: 380px) {
+    .cadastro-hero {
+        min-height: 210px;
+    }
+
+    .cadastro-main {
+        padding: 25px 19px 100px;
+    }
+
+    .cadastro-titulo h2 {
+        font-size: 24px;
+    }
+
+    #formCadastroCliente {
+        gap: 14px;
+    }
+
+    .cadastro-input {
+        min-height: 46px;
+    }
+}
