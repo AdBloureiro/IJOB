@@ -31,11 +31,17 @@ async function login() {
         return;
     }
 
+    const botao = document.getElementById("btnLogin");
+
     try {
-        const resposta = await fetch('/login', {
-            method: 'POST',
+
+        botao.disabled = true;
+        botao.textContent = "Entrando...";
+
+        const resposta = await fetch("/login", {
+            method: "POST",
             headers: {
-                'Content-Type': 'application/json'
+                "Content-Type": "application/json"
             },
             body: JSON.stringify({
                 tipo: tipo,
@@ -51,30 +57,37 @@ async function login() {
             return;
         }
 
-        // Guarda os dados básicos do usuário autenticado
         sessionStorage.setItem(
             "usuarioIJOB",
             JSON.stringify(resultado.usuario)
         );
 
-// Inicia o controle de inatividade
-reiniciarTemporizadorIJOB();
-        // Limpa os campos de login
+        sessionStorage.setItem("telaAtualIJOB",
+            resultado.usuario.tipo === "cliente"
+                ? "Pagina_do_Cliente"
+                : "Pagina_do_Profissional"
+        );
+
         document.getElementById("email").value = "";
         document.getElementById("senha").value = "";
 
-        // Abre a página conforme o tipo de conta
-        if (resultado.usuario.tipo === "cliente") {
-    navegarPara("Pagina_do_Cliente");
-} else {
-    navegarPara("Pagina_do_Profissional");
-}
+        window.location.href = resultado.usuario.tipo === "cliente"
+            ? "cliente.html"
+            : "profissional.html";
 
     } catch (erro) {
+
         console.error("Erro no login:", erro);
         alert("Não foi possível conectar ao servidor. Tente novamente.");
+
+    } finally {
+
+        botao.disabled = false;
+        botao.textContent = "Entrar";
+
     }
 }
+
 
 function firstlogin() {
 
