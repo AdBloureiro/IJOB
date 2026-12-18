@@ -88,16 +88,15 @@ async function login() {
     }
 }
 
-
-function firstlogin() {
+    function firstlogin() {
 
     const clienteSelecionado =
         document.getElementById("btnCliente").classList.contains("ativo");
 
     if (clienteSelecionado) {
-        navegarPara("Cadastro_Cliente");
+        window.location.href = "cadastro_cliente.html";
     } else {
-        navegarPara("Cadastro_Profissional");
+        alert("O cadastro de profissional ainda está sendo preparado.");
     }
 }
 function mostrarSenha(){
