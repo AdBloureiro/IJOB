@@ -373,7 +373,7 @@ req.session.regenerate((erroSessao) => {
         id: usuario.id,
         tipo: usuario.tipo,
         nome: usuario.nome,
-        email: usuario.email
+        email: usuario.email,
         req.session.ultimaAtividade = Date.now();
     };
 
