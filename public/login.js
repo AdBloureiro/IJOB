@@ -61,6 +61,7 @@ async function login() {
             "usuarioIJOB",
             JSON.stringify(resultado.usuario)
         );
+        reiniciarTemporizadorIJOB();
 
         sessionStorage.setItem("telaAtualIJOB",
             resultado.usuario.tipo === "cliente"
