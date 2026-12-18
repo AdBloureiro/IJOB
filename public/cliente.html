@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102747">
+
+    <title>Servoo | Área do Cliente</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="cliente.css">
+</head>
+
+<body class="pagina-cliente">
+
+    <div class="cliente-app">
+
+        <!-- CABEÇALHO -->
+        <header class="cliente-header">
+
+            <div class="cliente-identificacao">
+
+                <div class="cliente-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <div>
+                    <span>Bem-vindo(a),</span>
+                    <strong id="nomeCliente">Cliente</strong>
+                </div>
+
+            </div>
+
+            <button class="btn-notificacoes" type="button" aria-label="Notificações">
+                <i class="fa-regular fa-bell"></i>
+                <span class="notificacao-ponto"></span>
+            </button>
+
+        </header>
+
+        <main class="cliente-conteudo">
+
+            <!-- INÍCIO -->
+            <section class="cliente-tela ativa" id="telaInicio">
+
+                <!-- APRESENTAÇÃO -->
+                <section class="cliente-hero">
+
+                    <div class="cliente-hero-texto">
+
+                        <span>Precisou, encontrou!</span>
+
+                        <h1>
+                            O que você<br>
+                            precisa hoje?
+                        </h1>
+
+                        <p>
+                            Encontre profissionais próximos de você.
+                        </p>
+
+                    </div>
+
+                    <div class="cliente-hero-icone">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+
+                </section>
+
+                <!-- PESQUISA -->
+                <section class="cliente-pesquisa">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="search"
+                        id="buscaServicoCliente"
+                        placeholder="Buscar serviços..."
+                        aria-label="Buscar serviços"
+                    >
+
+                </section>
+
+                <!-- CATEGORIAS -->
+                <section class="cliente-secao">
+
+                    <div class="cliente-titulo-secao">
+                        <h2>Categorias</h2>
+                        <span>Encontre o serviço ideal</span>
+                    </div>
+
+                    <div class="cliente-categorias">
+
+                        <button class="cliente-categoria" data-categoria="Elétrica" type="button">
+                            <i class="fa-solid fa-bolt"></i>
+                            <span>Elétrica</span>
+                        </button>
+
+                        <button class="cliente-categoria" data-categoria="Hidráulica" type="button">
+                            <i class="fa-solid fa-faucet"></i>
+                            <span>Hidráulica</span>
+                        </button>
+
+                        <button class="cliente-categoria" data-categoria="Pintura" type="button">
+                            <i class="fa-solid fa-paint-roller"></i>
+                            <span>Pintura</span>
+                        </button>
+
+                        <button class="cliente-categoria" data-categoria="Reformas" type="button">
+                            <i class="fa-solid fa-hammer"></i>
+                            <span>Reformas</span>
+                        </button>
+
+                        <button class="cliente-categoria" data-categoria="Marcenaria" type="button">
+                            <i class="fa-solid fa-ruler-combined"></i>
+                            <span>Marcenaria</span>
+                        </button>
+
+                        <button class="cliente-categoria" data-categoria="Montagem" type="button">
+                            <i class="fa-solid fa-screwdriver-wrench"></i>
+                            <span>Montagem</span>
+                        </button>
+
+                    </div>
+
+                </section>
+
+                <!-- PROFISSIONAIS PRÓXIMOS -->
+                <section class="cliente-secao profissionais-proximos">
+
+                    <div class="cliente-titulo-secao">
+                        <div>
+                            <h2>Serviços próximos</h2>
+                            <span>Profissionais na sua região</span>
+                        </div>
+
+                        <button type="button" class="btn-ver-todos">
+                            Ver todos <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                    </div>
+
+                    <div class="cliente-vazio">
+
+                        <i class="fa-solid fa-users"></i>
+
+                        <h3>Estamos preparando esta área!</h3>
+
+                        <p>
+                            Em breve você poderá encontrar profissionais
+                            disponíveis perto de você.
+                        </p>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+            <!-- MEUS SERVIÇOS -->
+            <section class="cliente-tela" id="telaMeusServicos">
+
+                <div class="cliente-titulo-secao">
+                    <h2>Meus serviços</h2>
+                    <span>Acompanhe suas solicitações</span>
+                </div>
+
+                <div class="cliente-vazio">
+                    <i class="fa-regular fa-clipboard"></i>
+
+                    <h3>Nenhum serviço solicitado</h3>
+
+                    <p>
+                        Quando você solicitar um serviço, poderá acompanhar
+                        o andamento dele por aqui.
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- CHAT -->
+            <section class="cliente-tela" id="telaChat">
+
+                <div class="cliente-titulo-secao">
+                    <h2>Conversas</h2>
+                    <span>Fale com os profissionais</span>
+                </div>
+
+                <div class="cliente-vazio">
+                    <i class="fa-regular fa-comments"></i>
+
+                    <h3>Nenhuma conversa ainda</h3>
+
+                    <p>
+                        Suas conversas com profissionais aparecerão aqui.
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- PERFIL -->
+            <section class="cliente-tela" id="telaPerfil">
+
+                <div class="cliente-titulo-secao">
+                    <h2>Meu perfil</h2>
+                    <span>Seus dados e configurações</span>
+                </div>
+
+                <div class="cliente-vazio">
+                    <i class="fa-regular fa-user"></i>
+
+                    <h3>Área do seu perfil</h3>
+
+                    <p>
+                        Aqui você poderá consultar e atualizar seus dados.
+                    </p>
+
+                </div>
+
+                <button type="button" id="btnSairCliente" class="btn-sair-cliente">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Sair da conta
+                </button>
+
+            </section>
+
+        </main>
+
+        <!-- NAVEGAÇÃO INFERIOR -->
+        <nav class="cliente-menu-inferior" aria-label="Navegação principal">
+
+            <button class="item-menu-cliente ativo" data-tela="telaInicio" type="button">
+                <i class="fa-solid fa-house"></i>
+                <span>Início</span>
+            </button>
+
+            <button class="item-menu-cliente" data-tela="telaMeusServicos" type="button">
+                <i class="fa-regular fa-clipboard"></i>
+                <span>Meus serviços</span>
+            </button>
+
+            <button class="item-menu-cliente" data-tela="telaChat" type="button">
+                <i class="fa-regular fa-comments"></i>
+                <span>Chat</span>
+            </button>
+
+            <button class="item-menu-cliente" data-tela="telaPerfil" type="button">
+                <i class="fa-regular fa-user"></i>
+                <span>Perfil</span>
+            </button>
+
+        </nav>
+
+    </div>
+
+    <script src="cliente.js"></script>
+
+</body>
+</html>
