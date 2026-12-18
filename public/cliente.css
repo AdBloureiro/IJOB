@@ -582,3 +582,65 @@
         font-size: 9px;
     }
 }
+/* ========================================
+   MENU SUSPENSO DO PERFIL
+======================================== */
+
+.cliente-menu-perfil {
+    position: relative;
+}
+
+.cliente-menu-perfil summary {
+    cursor: pointer;
+    list-style: none;
+}
+
+.cliente-menu-perfil summary::-webkit-details-marker {
+    display: none;
+}
+
+.icone-menu-perfil {
+    margin-left: 8px;
+    font-size: 11px;
+    color: rgba(255,255,255,.7);
+    transition: transform .2s;
+}
+
+.cliente-menu-perfil[open] .icone-menu-perfil {
+    transform: rotate(180deg);
+}
+
+.cliente-dropdown {
+    position: absolute;
+    top: calc(100% + 15px);
+    left: 0;
+    z-index: 200;
+    width: 190px;
+    padding: 8px;
+    border: 1px solid #e3e7ed;
+    border-radius: 12px;
+    background: white;
+    box-shadow: 0 8px 25px rgba(16,39,71,.15);
+}
+
+.cliente-dropdown .btn-sair-cliente {
+    width: 100%;
+    min-height: 42px;
+    margin: 0;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    border: none;
+    border-radius: 8px;
+    background: white;
+    color: #c03939;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+}
+
+.cliente-dropdown .btn-sair-cliente:hover {
+    background: #fff1f1;
+}
