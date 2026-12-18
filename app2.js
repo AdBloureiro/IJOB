@@ -373,9 +373,9 @@ req.session.regenerate((erroSessao) => {
         id: usuario.id,
         tipo: usuario.tipo,
         nome: usuario.nome,
-        email: usuario.email,
-        req.session.ultimaAtividade = Date.now();
+        email: usuario.email
     };
+    req.session.ultimaAtividade = Date.now();
 
     // Salva a sessão no Neon antes de responder
     req.session.save((erroSalvar) => {
