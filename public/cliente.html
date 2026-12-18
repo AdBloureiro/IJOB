@@ -26,18 +26,33 @@
         <!-- CABEÇALHO -->
         <header class="cliente-header">
 
-            <div class="cliente-identificacao">
+          <details class="cliente-menu-perfil">
 
-                <div class="cliente-avatar">
-                    <i class="fa-solid fa-user"></i>
-                </div>
+    <summary class="cliente-identificacao">
 
-                <div>
-                    <span>Bem-vindo(a),</span>
-                    <strong id="nomeCliente">Cliente</strong>
-                </div>
+        <div class="cliente-avatar">
+            <i class="fa-solid fa-user"></i>
+        </div>
 
-            </div>
+        <div>
+            <span>Bem-vindo(a),</span>
+            <strong id="nomeCliente">Cliente</strong>
+        </div>
+
+        <i class="fa-solid fa-chevron-down icone-menu-perfil"></i>
+
+    </summary>
+
+    <div class="cliente-dropdown">
+
+        <button type="button" id="btnSairCliente" class="btn-sair-cliente">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Sair da conta
+        </button>
+
+    </div>
+
+</details>
 
             <button class="btn-notificacoes" type="button" aria-label="Notificações">
                 <i class="fa-regular fa-bell"></i>
@@ -225,12 +240,6 @@
                     </p>
 
                 </div>
-
-                <button type="button" id="btnSairCliente" class="btn-sair-cliente">
-                    <i class="fa-solid fa-right-from-bracket"></i>
-                    Sair da conta
-                </button>
-
             </section>
 
         </main>
