@@ -81,7 +81,7 @@ app.use(session({
  // CONTROLE DE INATIVIDADE NO SERVIDOR
  // ========================================
 
-const TEMPO_INATIVIDADE_SERVIDOR = 30 * 60 * 1000;
+const TEMPO_INATIVIDADE_SERVIDOR = 60 * 1000;
 
 app.use((req, res, next) => {
 
