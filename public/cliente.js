@@ -1,30 +1,53 @@
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
 
     // ========================================
-    // 1. VERIFICAR USUÁRIO AUTENTICADO
+    // 1. VERIFICAR SESSÃO NO SERVIDOR
     // ========================================
-
-    const usuarioSalvo = sessionStorage.getItem("usuarioIJOB");
-
-    if (!usuarioSalvo) {
-        window.location.href = "login.html";
-        return;
-    }
 
     let usuario;
 
     try {
-        usuario = JSON.parse(usuarioSalvo);
-    } catch (erro) {
-        sessionStorage.removeItem("usuarioIJOB");
-        window.location.href = "login.html";
-        return;
-    }
 
-    if (!usuario || usuario.tipo !== "cliente") {
+        const resposta = await fetch("/sessao", {
+            method: "GET",
+            credentials: "same-origin"
+        });
+
+        if (!resposta.ok) {
+            sessionStorage.removeItem("usuarioIJOB");
+            sessionStorage.removeItem("telaAtualIJOB");
+            window.location.href = "login.html";
+            return;
+        }
+
+        const resultado = await resposta.json();
+
+        if (
+            !resultado.autenticado ||
+            !resultado.usuario ||
+            resultado.usuario.tipo !== "cliente"
+        ) {
+            sessionStorage.removeItem("usuarioIJOB");
+            sessionStorage.removeItem("telaAtualIJOB");
+            window.location.href = "login.html";
+            return;
+        }
+
+        usuario = resultado.usuario;
+
+        sessionStorage.setItem(
+            "usuarioIJOB",
+            JSON.stringify(usuario)
+        );
+
+    } catch (erro) {
+
+        console.error("Erro ao verificar sessão:", erro);
+        alert("Não foi possível verificar sua sessão.");
         window.location.href = "login.html";
         return;
+
     }
 
     // ========================================
@@ -38,13 +61,25 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // ========================================
-    // 3. NAVEGAÇÃO ENTRE AS TELAS
+    // 3. ELEMENTOS DA NAVEGAÇÃO
     // ========================================
 
     const botoesMenu = document.querySelectorAll(".item-menu-cliente");
     const telas = document.querySelectorAll(".cliente-tela");
 
-    function abrirTela(idTela) {
+    // Histórico próprio da área do cliente
+    let historicoCliente = ["telaInicio"];
+    let indiceHistorico = 0;
+
+    // ========================================
+    // 4. MOSTRAR TELA
+    // ========================================
+
+    function mostrarTela(idTela) {
+
+        const telaSelecionada = document.getElementById(idTela);
+
+        if (!telaSelecionada) return;
 
         telas.forEach(tela => {
             tela.classList.remove("ativa");
@@ -54,47 +89,106 @@ document.addEventListener("DOMContentLoaded", () => {
             botao.classList.remove("ativo");
         });
 
-        const telaSelecionada = document.getElementById(idTela);
+        telaSelecionada.classList.add("ativa");
 
         const botaoSelecionado = document.querySelector(
             `.item-menu-cliente[data-tela="${idTela}"]`
         );
 
-        if (telaSelecionada && botaoSelecionado) {
-            telaSelecionada.classList.add("ativa");
+        if (botaoSelecionado) {
             botaoSelecionado.classList.add("ativo");
-
-            sessionStorage.setItem("telaAtualIJOB", idTela);
-            window.scrollTo(0, 0);
         }
+
+        sessionStorage.setItem("telaAtualIJOB", idTela);
+
+        window.scrollTo(0, 0);
     }
+
+    // ========================================
+    // 5. NAVEGAR ENTRE AS TELAS
+    // ========================================
+
+    function navegarCliente(idTela) {
+
+        if (!document.getElementById(idTela)) return;
+
+        if (historicoCliente[indiceHistorico] === idTela) return;
+
+        historicoCliente = historicoCliente.slice(
+            0,
+            indiceHistorico + 1
+        );
+
+        historicoCliente.push(idTela);
+        indiceHistorico++;
+
+        window.history.pushState(
+            {
+                servoo: true,
+                indice: indiceHistorico
+            },
+            "",
+            window.location.href
+        );
+
+        mostrarTela(idTela);
+    }
+
+    // ========================================
+    // 6. CLIQUES NO MENU INFERIOR
+    // ========================================
 
     botoesMenu.forEach(botao => {
 
         botao.addEventListener("click", () => {
 
-            const idTela = botao.dataset.tela;
-
-            abrirTela(idTela);
+            navegarCliente(botao.dataset.tela);
 
         });
 
     });
 
     // ========================================
-    // 4. RESTAURAR TELA ANTERIOR
+    // 7. BOTÃO VOLTAR DO CELULAR
+    // ========================================
+
+    window.addEventListener("popstate", evento => {
+
+        if (!evento.state || evento.state.servoo !== true) {
+            return;
+        }
+
+        indiceHistorico = evento.state.indice;
+
+        const telaAnterior = historicoCliente[indiceHistorico];
+
+        if (telaAnterior) {
+            mostrarTela(telaAnterior);
+        }
+
+    });
+
+    // ========================================
+    // 8. RESTAURAR TELA ANTERIOR
     // ========================================
 
     const telaSalva = sessionStorage.getItem("telaAtualIJOB");
 
-    if (telaSalva && document.getElementById(telaSalva)) {
-        abrirTela(telaSalva);
+    if (
+        telaSalva &&
+        document.getElementById(telaSalva)
+    ) {
+
+        mostrarTela(telaSalva);
+
     } else {
-        abrirTela("telaInicio");
+
+        mostrarTela("telaInicio");
+
     }
 
     // ========================================
-    // 5. SAIR DA CONTA
+    // 9. SAIR DA CONTA
     // ========================================
 
     const botaoSair = document.getElementById("btnSairCliente");
@@ -103,7 +197,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
         botaoSair.addEventListener("click", async () => {
 
-            const confirmar = confirm("Deseja realmente sair da sua conta?");
+            const confirmar = confirm(
+                "Deseja realmente sair da sua conta?"
+            );
 
             if (!confirmar) return;
 
@@ -115,12 +211,13 @@ document.addEventListener("DOMContentLoaded", () => {
                 });
 
                 if (!resposta.ok) {
-                    alert("Não foi possível encerrar a sessão. Tente novamente.");
+                    alert("Não foi possível encerrar a sessão.");
                     return;
                 }
 
                 sessionStorage.removeItem("usuarioIJOB");
                 sessionStorage.removeItem("telaAtualIJOB");
+                sessionStorage.removeItem("localizacaoServico");
 
                 window.location.href = "login.html";
 
