@@ -73,7 +73,7 @@ app.use(session({
         httpOnly: true,
         secure: true,
         sameSite: 'lax',
-        maxAge: 30 * 60 * 1000
+        maxAge: 60 * 1000
     }
 }));
 
