@@ -206,13 +206,6 @@ window.history.replaceState(
     if (botaoSair) {
 
         botaoSair.addEventListener("click", async () => {
-
-            const confirmar = confirm(
-                "Deseja realmente sair da sua conta?"
-            );
-
-            if (!confirmar) return;
-
             try {
 
                 const resposta = await fetch("/logout", {
