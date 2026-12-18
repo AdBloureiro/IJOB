@@ -47,7 +47,9 @@ if (!process.env.SESSION_SECRET) {
     throw new Error('SESSION_SECRET não foi configurada no Render.');
 }
 
+
 // Armazena as sessões no banco Neon
+
 app.use(session({
 
     // Utiliza PostgreSQL para guardar as sessões
@@ -63,6 +65,7 @@ app.use(session({
     // Configurações de armazenamento
     resave: false,
     saveUninitialized: false,
+    rolling: true,
 
     // Configurações do cookie
     name: 'ijob.sid',
@@ -70,9 +73,58 @@ app.use(session({
         httpOnly: true,
         secure: true,
         sameSite: 'lax',
-        maxAge: 7 * 24 * 60 * 60 * 1000
+        maxAge: 30 * 60 * 1000
     }
 }));
+
+ // ========================================
+ // CONTROLE DE INATIVIDADE NO SERVIDOR
+ // ========================================
+
+const TEMPO_INATIVIDADE_SERVIDOR = 30 * 60 * 1000;
+
+app.use((req, res, next) => {
+
+    if (!req.session || !req.session.usuario) {
+        return next();
+    }
+
+    const agora = Date.now();
+    const ultimaAtividade = req.session.ultimaAtividade;
+
+    // Verifica se a sessão ficou inativa por 30 minutos
+    if (
+        ultimaAtividade &&
+        agora - ultimaAtividade >= TEMPO_INATIVIDADE_SERVIDOR
+    ) {
+
+        return req.session.destroy((erro) => {
+
+            if (erro) {
+                console.error('Erro ao expirar sessão:', erro);
+            }
+
+            res.clearCookie('ijob.sid', {
+                httpOnly: true,
+                secure: true,
+                sameSite: 'lax'
+            });
+
+            return res.status(401).json({
+                autenticado: false,
+                mensagem: 'Sessão expirada por inatividade.'
+            });
+
+        });
+
+    }
+
+    // Registra a última atividade
+    req.session.ultimaAtividade = agora;
+
+    next();
+});
+
 
 //bloqueio do acesso publico a pasta dados
 app.use('/dados', (req, res, next) => {
