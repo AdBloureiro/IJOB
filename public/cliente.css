@@ -1,0 +1,584 @@
+
+/* ========================================
+   1. CONFIGURAÇÕES DA ÁREA DO CLIENTE
+======================================== */
+
+.pagina-cliente {
+    min-height: 100vh;
+    background: #f1f4f8;
+    color: #263445;
+}
+
+.cliente-app {
+    width: 100%;
+    max-width: 1100px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding-bottom: 90px;
+    background: #f1f4f8;
+}
+
+/* ========================================
+   2. CABEÇALHO
+======================================== */
+
+.cliente-header {
+    min-height: 85px;
+    padding: 15px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #102747;
+    color: white;
+}
+
+.cliente-identificacao {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.cliente-avatar {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #35B7A0;
+    color: #102747;
+    font-size: 19px;
+}
+
+.cliente-identificacao div:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.cliente-identificacao span {
+    color: rgba(255,255,255,.7);
+    font-size: 12px;
+}
+
+.cliente-identificacao strong {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.btn-notificacoes {
+    position: relative;
+    width: 42px;
+    height: 42px;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 50%;
+    background: transparent;
+    color: white;
+    font-size: 18px;
+}
+
+.notificacao-ponto {
+    position: absolute;
+    top: 8px;
+    right: 9px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #35B7A0;
+}
+
+/* ========================================
+   3. CONTEÚDO PRINCIPAL
+======================================== */
+
+.cliente-conteudo {
+    padding: 30px 5%;
+}
+
+.cliente-tela {
+    display: none;
+    animation: aparecerTela .25s ease;
+}
+
+.cliente-tela.ativa {
+    display: block;
+}
+
+@keyframes aparecerTela {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========================================
+   4. APRESENTAÇÃO
+======================================== */
+
+.cliente-hero {
+    position: relative;
+    min-height: 195px;
+    padding: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    overflow: hidden;
+    border-radius: 20px;
+    background: linear-gradient(120deg, #102747, #193b60);
+    color: white;
+}
+
+.cliente-hero-texto {
+    position: relative;
+    z-index: 1;
+}
+
+.cliente-hero-texto > span {
+    color: #35B7A0;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.cliente-hero-texto h1 {
+    margin: 10px 0;
+    color: white;
+    font-size: 27px;
+    line-height: 1.25;
+}
+
+.cliente-hero-texto p {
+    margin: 0;
+    color: rgba(255,255,255,.75);
+    font-size: 12px;
+}
+
+.cliente-hero-icone {
+    width: 110px;
+    height: 110px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(53,183,160,.35);
+    border-radius: 50%;
+    background: rgba(53,183,160,.13);
+    color: #35B7A0;
+    font-size: 43px;
+}
+
+/* ========================================
+   5. PESQUISA
+======================================== */
+
+.cliente-pesquisa {
+    position: relative;
+    z-index: 2;
+    min-height: 55px;
+    margin: 22px 0 35px;
+    padding: 0 17px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid #e3e7ed;
+    border-radius: 12px;
+    background: white;
+    box-shadow: 0 5px 18px rgba(16,39,71,.05);
+}
+
+.cliente-pesquisa i {
+    color: #35B7A0;
+    font-size: 17px;
+}
+
+.cliente-pesquisa input {
+    width: 100%;
+    height: 52px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #263445;
+    font-size: 13px;
+}
+
+.cliente-pesquisa input::placeholder {
+    color: #929ba7;
+}
+
+/* ========================================
+   6. TÍTULOS DAS SEÇÕES
+======================================== */
+
+.cliente-secao {
+    margin-bottom: 38px;
+}
+
+.cliente-titulo-secao {
+    margin-bottom: 20px;
+}
+
+.cliente-titulo-secao h2 {
+    margin: 0 0 5px;
+    color: #102747;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.cliente-titulo-secao span {
+    color: #697586;
+    font-size: 12px;
+}
+
+.cliente-titulo-secao:has(.btn-ver-todos) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+/* ========================================
+   7. CATEGORIAS
+======================================== */
+
+.cliente-categorias {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.cliente-categoria {
+    min-height: 115px;
+    padding: 18px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    border: 1px solid #e3e7ed;
+    border-radius: 14px;
+    background: white;
+    color: #102747;
+    box-shadow: 0 3px 12px rgba(16,39,71,.03);
+    transition: .2s;
+}
+
+.cliente-categoria i {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #e8f8f4;
+    color: #35B7A0;
+    font-size: 20px;
+}
+
+.cliente-categoria span {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.cliente-categoria:hover {
+    transform: translateY(-3px);
+    border-color: #35B7A0;
+    box-shadow: 0 7px 18px rgba(16,39,71,.08);
+}
+
+/* ========================================
+   8. PROFISSIONAIS PRÓXIMOS
+======================================== */
+
+.btn-ver-todos {
+    padding: 8px 0;
+    border: none;
+    background: transparent;
+    color: #159d8c;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.btn-ver-todos i {
+    margin-left: 4px;
+}
+
+.cliente-vazio {
+    min-height: 190px;
+    padding: 28px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 1px dashed #cbd3dd;
+    border-radius: 15px;
+    background: #fafbfd;
+    text-align: center;
+}
+
+.cliente-vazio > i {
+    margin-bottom: 13px;
+    color: #35B7A0;
+    font-size: 34px;
+}
+
+.cliente-vazio h3 {
+    margin: 0 0 8px;
+    color: #102747;
+    font-size: 15px;
+}
+
+.cliente-vazio p {
+    max-width: 390px;
+    margin: 0;
+    color: #697586;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* ========================================
+   9. BOTÃO SAIR
+======================================== */
+
+.btn-sair-cliente {
+    width: 100%;
+    min-height: 48px;
+    margin-top: 22px;
+    border: 1px solid #e3e7ed;
+    border-radius: 10px;
+    background: white;
+    color: #c03939;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.btn-sair-cliente i {
+    margin-right: 7px;
+}
+
+/* ========================================
+   10. MENU INFERIOR
+======================================== */
+
+.cliente-menu-inferior {
+    position: fixed;
+    z-index: 100;
+    bottom: 0;
+    left: 50%;
+    width: 100%;
+    max-width: 1100px;
+    min-height: 76px;
+    padding: 8px 12px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid #e3e7ed;
+    background: white;
+    box-shadow: 0 -5px 20px rgba(16,39,71,.06);
+    transform: translateX(-50%);
+}
+
+.item-menu-cliente {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    border: none;
+    background: transparent;
+    color: #929ba7;
+    transition: .2s;
+}
+
+.item-menu-cliente i {
+    font-size: 19px;
+}
+
+.item-menu-cliente span {
+    font-size: 10px;
+    font-weight: 500;
+}
+
+.item-menu-cliente.ativo {
+    color: #159d8c;
+}
+
+.item-menu-cliente.ativo i {
+    font-size: 21px;
+}
+
+/* ========================================
+   11. TABLETS
+======================================== */
+
+@media (min-width: 700px) {
+
+    .cliente-conteudo {
+        padding: 40px 6%;
+    }
+
+    .cliente-header {
+        padding: 18px 6%;
+    }
+
+    .cliente-hero {
+        min-height: 230px;
+        padding: 35px;
+    }
+
+    .cliente-hero-texto h1 {
+        font-size: 34px;
+    }
+
+    .cliente-categorias {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+    }
+
+    .cliente-categoria {
+        min-height: 135px;
+    }
+}
+
+/* ========================================
+   12. COMPUTADORES
+======================================== */
+
+@media (min-width: 1000px) {
+
+    .cliente-header {
+        padding: 20px 7%;
+    }
+
+    .cliente-conteudo {
+        padding: 45px 7%;
+    }
+
+    .cliente-hero {
+        min-height: 250px;
+    }
+
+    .cliente-categorias {
+        grid-template-columns: repeat(6, 1fr);
+    }
+
+    .cliente-menu-inferior {
+        border: 1px solid #e3e7ed;
+        border-bottom: none;
+        border-radius: 15px 15px 0 0;
+    }
+}
+
+/* ========================================
+   13. CELULARES
+======================================== */
+
+@media (max-width: 480px) {
+
+    .cliente-app {
+        padding-bottom: 82px;
+    }
+
+    .cliente-header {
+        min-height: 75px;
+        padding: 12px 20px;
+    }
+
+    .cliente-conteudo {
+        padding: 20px 18px;
+    }
+
+    .cliente-hero {
+        min-height: 175px;
+        padding: 20px;
+        border-radius: 16px;
+    }
+
+    .cliente-hero-texto h1 {
+        font-size: 23px;
+    }
+
+    .cliente-hero-texto p {
+        max-width: 190px;
+        font-size: 11px;
+    }
+
+    .cliente-hero-icone {
+        width: 75px;
+        height: 75px;
+        font-size: 29px;
+    }
+
+    .cliente-pesquisa {
+        margin: 18px 0 30px;
+    }
+
+    .cliente-titulo-secao h2 {
+        font-size: 18px;
+    }
+
+    .cliente-categorias {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+    }
+
+    .cliente-categoria {
+        min-height: 105px;
+        padding: 12px 5px;
+        gap: 9px;
+    }
+
+    .cliente-categoria i {
+        width: 37px;
+        height: 37px;
+        font-size: 17px;
+    }
+
+    .cliente-categoria span {
+        font-size: 10px;
+    }
+
+    .cliente-vazio {
+        min-height: 180px;
+        padding: 22px 15px;
+    }
+
+    .cliente-vazio h3 {
+        font-size: 14px;
+    }
+
+    .cliente-vazio p {
+        font-size: 11px;
+    }
+
+    .cliente-menu-inferior {
+        min-height: 70px;
+    }
+}
+
+/* ========================================
+   14. CELULARES PEQUENOS
+======================================== */
+
+@media (max-width: 360px) {
+
+    .cliente-conteudo {
+        padding-right: 13px;
+        padding-left: 13px;
+    }
+
+    .cliente-categorias {
+        gap: 7px;
+    }
+
+    .cliente-categoria span {
+        font-size: 9px;
+    }
+
+    .item-menu-cliente span {
+        font-size: 9px;
+    }
+}
