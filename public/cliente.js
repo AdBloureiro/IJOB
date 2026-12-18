@@ -68,8 +68,18 @@ document.addEventListener("DOMContentLoaded", async () => {
     const telas = document.querySelectorAll(".cliente-tela");
 
     // Histórico próprio da área do cliente
-    let historicoCliente = ["telaInicio"];
-    let indiceHistorico = 0;
+let historicoCliente = ["telaInicio"];
+let indiceHistorico = 0;
+
+// Registra a entrada na área do cliente
+window.history.replaceState(
+    {
+        servoo: true,
+        indice: 0
+    },
+    "",
+    window.location.href
+);
 
     // ========================================
     // 4. MOSTRAR TELA
