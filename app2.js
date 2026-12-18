@@ -76,7 +76,8 @@ app.use(session({
         maxAge: 30 * 60 * 1000
     }
 }));
-
+// A linha abaixo faz a mágica: ela entrega o HTML, CSS e JS da pasta 'public'
+app.use(express.static(PastaPublica));
  // ========================================
  // CONTROLE DE INATIVIDADE NO SERVIDOR
  // ========================================
@@ -132,8 +133,7 @@ app.use('/dados', (req, res, next) => {
 });
 
 
-// A linha abaixo faz a mágica: ela entrega o HTML, CSS e JS da pasta 'public'
-app.use(express.static(PastaPublica));
+
 // Garante que a pasta de anexos exista
 if (!fs.existsSync(PastaAnexos)) {
     fs.mkdirSync(PastaAnexos, { recursive: true });
