@@ -1,7 +1,7 @@
 
-// ========================================
-// CONTROLE DE INATIVIDADE DO SERVOO
-// ========================================
+ // ========================================
+ // CONTROLE DE INATIVIDADE DO SERVOO
+ // ========================================
 
 let temporizadorInatividadeIJOB;
 
@@ -14,18 +14,24 @@ function reiniciarTemporizadorIJOB() {
 
     temporizadorInatividadeIJOB = setTimeout(async () => {
 
-        alert("Sua sessão foi encerrada por inatividade.");
+        alert("Sua sessão expirou por inatividade.");
 
         try {
 
-            await fetch("/logout", {
+            const resposta = await fetch("/logout", {
                 method: "POST",
                 credentials: "same-origin"
             });
 
+            if (!resposta.ok) {
+                alert("Não foi possível confirmar o encerramento da sessão. Você será direcionado ao login.");
+            }
+
         } catch (erro) {
 
             console.error("Erro ao encerrar sessão:", erro);
+
+            alert("Não foi possível comunicar com o servidor.");
 
         } finally {
 
